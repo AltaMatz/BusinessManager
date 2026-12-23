@@ -13,53 +13,71 @@ namespace BusinessManager
         private string nomeDirettore;
         private string cognomeDirettore;
         private string sedeVia;
-        private int sedeCivico;
+        private string sedeCivico;
         private string sedePaese;
         private string sedeCAP;
         private List<Preventivo> preventivi = new List<Preventivo>();
         private List<Cliente> clienti = new List<Cliente>();
 
-        public Azienda (string nomeAzienda, string percorsoLogo, string nomeDirettore, string cognomeDirettore, string sedeVia, int sedeCivico, string sedePaese, string sedeCAP)
+        public Azienda (string nomeAzienda, string percorsoLogo, string nomeDirettore, string cognomeDirettore, string sedeVia, string sedeCivico, string sedePaese, string sedeCAP)
         {
+            // ----------------------------------------------------------------------
+            // NOME AZIENDA
             if (nomeAzienda == null || nomeAzienda.Length < 1)
-                throw new Exception("Il nome dell'azienda non può essere vuoto");
+                throw new Exception("Campo 'NOME AZIENDA' incompleto");
             else
                 this.nomeAzienda = nomeAzienda;
 
             this.percorsoLogo = percorsoLogo;
-
+            // ----------------------------------------------------------------------
+            // NOME DIRETTORE
             if (nomeDirettore == null || nomeDirettore.Length < 1)
-                throw new Exception("Il nome del direttore non può essere vuoto");
+                throw new Exception("Campo 'NOME DIRETTORE' incompleto");
             else
                 this.nomeDirettore = nomeDirettore;
-
+            // ----------------------------------------------------------------------
+            // COGNOME DIRETTORE
             if (cognomeDirettore == null || cognomeDirettore.Length < 1)
-                throw new Exception("Il cognome del direttore non può essere vuoto");
+                throw new Exception("Campo 'COGNOME DIRETTORE' incompleto");
             else
                 this.cognomeDirettore = cognomeDirettore;
-
+            // ----------------------------------------------------------------------
+            // VIA SEDE
             if (sedeVia == null || sedeVia.Length < 1)
-                throw new Exception("La via della sede non può essere vuota");
+                throw new Exception("Campo 'VIA SEDE' incompleto");
             else
                 this.sedeVia = sedeVia;
-
-            if (sedeCivico < 1)
-                throw new Exception("Il civico della sede non può essere minore di 1");
+            // ----------------------------------------------------------------------
+            // CIVICO SEDE
+            if (sedeCivico.Length > 0)
+                for (int i = 0; i < sedeCivico.Length; i++)
+                    if (sedeCivico[i] < '0' || sedeCivico[i] > '9')
+                        throw new Exception("Il campo 'CIVICO SEDE' può contenere solo cifre");
+                    else
+                        this.sedeCivico = sedeCivico;
             else
-                this.sedeCivico = sedeCivico;
-
+                throw new Exception("Campo 'CIVICO' incompleto");
+            // ----------------------------------------------------------------------
+            // PAESE SEDE
             if (sedePaese == null || sedePaese.Length < 1)
-                throw new Exception("Il paese della sede non può essere vuoto");
+                throw new Exception("Campo 'PAESE' incompleto");
             else
                 this.sedePaese = sedePaese;
-
+            // ----------------------------------------------------------------------
+            // CAP SEDE
             if (sedeCAP != null && sedeCAP.Length == 5)
-                this.sedeCAP = sedeCAP;
+                for (int i = 0; i < sedeCAP.Length; i++)
+                    if (sedeCAP[i] >= '0' && sedeCAP[i] <= '9')
+                        this.sedeCAP = sedeCAP;
+                    else
+                        throw new Exception("Il campo 'CAP' deve essere composto da 5 cifre");
             else
-                throw new Exception("Il CAP della sede deve essere composto da 5 cifre");
+                throw new Exception("Campo 'CAP' incompleto");
+            // ----------------------------------------------------------------------
 
             this.id = nextId;
             nextId++;
+            MessageBox.Show("Azienda creata con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         // FUNZIONI SET
@@ -91,10 +109,11 @@ namespace BusinessManager
             else
                 this.sedeVia = nuovaSedeVia;
         }
-        public void setSedeCivico(int nuovaSedeCivico)
+        public void setSedeCivico(string nuovaSedeCivico)
         {
-            if (nuovaSedeCivico < 1)
-                throw new Exception("Il civico della sede non può essere minore di 1");
+            for (int i = 0; i < nuovaSedeCivico.Length; i++)
+                if (nuovaSedeCivico[i] < '1' || nuovaSedeCivico[i] > '9')
+                    throw new Exception("Il civico della sede deve essere composto da soli numeri");
             else
                 this.sedeCivico = nuovaSedeCivico;
         }
@@ -142,7 +161,7 @@ namespace BusinessManager
         {
             return this.sedeVia;
         }
-        public int getSedeCivico()
+        public string getSedeCivico()
         {
             return this.sedeCivico;
         }
