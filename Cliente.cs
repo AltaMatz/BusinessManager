@@ -11,8 +11,9 @@ namespace BusinessManager
         private string nome;
         private string cognome;
         private string percorsoFirma;
+        private int idAzienda;
 
-        public Cliente (string nome, string cognome, string percorsoFirma)
+        public Cliente (string nome, string cognome, string percorsoFirma, int idAzienda)   // COSTRUTTORE PER UTENTE
         {
             if (nome == null || nome.Length < 1)
                 throw new Exception("Il nome del cliente non può essere vuoto");
@@ -26,8 +27,20 @@ namespace BusinessManager
 
             this.percorsoFirma = percorsoFirma;
 
+            this.idAzienda = idAzienda;
             this.id = nextId;
             nextId++;
+        }
+
+        public Cliente(int id, string nome, string cognome, string percorsoFirma, int idAzienda)    // COSTRUTTORE PER JSON
+        {
+            this.id = id;
+            this.nome = nome;
+            this.cognome = cognome;
+            this.percorsoFirma = percorsoFirma;
+            this.idAzienda = idAzienda;
+            if (id >= nextId)
+                nextId = id + 1;
         }
 
         // FUNZIONI SET
@@ -54,6 +67,10 @@ namespace BusinessManager
         public int getId()
         {
             return this.id;
+        }
+        public int getIdAzienda()
+        {
+            return this.idAzienda;
         }
         public static int getNextId()
         {

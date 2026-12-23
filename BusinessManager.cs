@@ -8,13 +8,23 @@ namespace BusinessManager
         public BusinessManager()
         {
             InitializeComponent();
+            // DESERIALIZZAZIONE JSON E AGGIUNTA DATI NELLE LISTE
+            deserializzaAziende();
+            deserializzaClienti();
         }
 
+        // LISTE DATI (AZIENDE, CLIENTI, PREVENTIVI)
         List<Azienda> aziende = new List<Azienda>();
         List<Cliente> clienti = new List<Cliente>();
+        List<Preventivo> preventivi = new List<Preventivo>();
+
+        // LISTE PER SERIALIZZAZIONE DATI IN .JSON
         List<AziendaJson> listaSerializzazioneAzienda = new List<AziendaJson>();
         List<ClienteJson> listaSerializzazioneCliente = new List<ClienteJson>();
-        JsonSerializerOptions opzioniJson = new JsonSerializerOptions { WriteIndented = true }; // FORMATTAZIONE LEGGIBILE NEI JSON
+        List<PreventivoJson> listaSerializzazionePreventivo = new List<PreventivoJson>();
+
+        // VARIABILI GLOBALI
+        JsonSerializerOptions opzioniJson = new JsonSerializerOptions { WriteIndented = true, PropertyNameCaseInsensitive = true }; // FORMATTAZIONE LEGGIBILE NEI JSON
         private readonly string[] estensioniValide = { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".tiff" }; // ESTENSIONI VALIDE PER LOGO
         private string percorsoCartellaFirma = Path.Combine("database", "firma");    // PERCORSO CARTELLA FIRMA (percorso di base + "firma")
         private string percorsoCartellaLogo = Path.Combine("database", "logo");    // PERCORSO CARTELLA LOGO (percorso di base + "logo")
@@ -45,6 +55,37 @@ namespace BusinessManager
             listaSerializzazioneAzienda.Clear();
         }
 
+        private void deserializzaAziende()
+        {
+            string percorsoFile = Path.Combine(AppContext.BaseDirectory, "database", "aziende.json");
+            if (File.Exists(percorsoFile))
+            {
+                string json = File.ReadAllText(percorsoFile);
+                List<AziendaJson> listaAziendeJson = JsonSerializer.Deserialize<List<AziendaJson>>(json);
+                foreach (var aziendaJson in listaAziendeJson)
+                {
+                    Azienda azienda = new Azienda(
+                        aziendaJson.Id,
+                        aziendaJson.NomeAzienda,
+                        aziendaJson.PercorsoLogo,
+                        aziendaJson.NomeDirettore,
+                        aziendaJson.CognomeDirettore,
+                        aziendaJson.Via,
+                        aziendaJson.Civico,
+                        aziendaJson.Paese,
+                        aziendaJson.Cap
+                    );
+                    aziende.Add(azienda);
+                    aggiornaComboBoxAziende(aziendaJson.Id, aziendaJson.NomeAzienda);
+                }
+            }
+        }
+
+        private void aggiornaComboBoxAziende(int id, string nome)
+        {
+            aziendaAssociataClienteComboBox.Items.Add(id + ". " + nome);
+        }
+
         private void aggiornaListaClienti() // AGGIUNTA A "clienti.json" DEI CLIENTI CREATI
         {
             for (int i = 0; i < clienti.Count; i++)
@@ -52,6 +93,7 @@ namespace BusinessManager
                 listaSerializzazioneCliente.Add(new ClienteJson
                 {
                     Id = clienti[i].getId(),
+                    IdAzienda = clienti[i].getIdAzienda(),
                     Nome = clienti[i].getNome(),
                     Cognome = clienti[i].getCognome(),
                     PercorsoFirma = clienti[i].getPercorsoFirma()
@@ -63,6 +105,37 @@ namespace BusinessManager
             File.WriteAllText(destinazione, json);
 
             listaSerializzazioneCliente.Clear();
+        }
+
+        private void deserializzaClienti()
+        {
+            string percorsoFile = Path.Combine(AppContext.BaseDirectory, "database", "clienti.json");
+            if (File.Exists(percorsoFile))
+            {
+                string json = File.ReadAllText(percorsoFile);
+                List<ClienteJson> listaClientiJson = JsonSerializer.Deserialize<List<ClienteJson>>(json);
+                foreach (var clienteJson in listaClientiJson)
+                {
+                    Cliente cliente = new Cliente(
+                        clienteJson.Id,
+                        clienteJson.Nome,
+                        clienteJson.Cognome,
+                        clienteJson.PercorsoFirma,
+                        clienteJson.IdAzienda
+                    );
+                    clienti.Add(cliente);
+
+                    // AGGIUNTA CLIENTE ALLA LISTA DELL'AZIENDA ASSOCIATA
+                    for (int i = 0; i < aziende.Count; i++)
+                    {
+                        if (aziende[i].getId() == clienteJson.IdAzienda)
+                        {
+                            aziende[i].getClienti().Add(cliente);
+                            break;
+                        }
+                    }
+                }
+            }
         }
 
         private void creaAzienda()  // VALIDAZIONE DATI INSERITI NUOVA AZIENDA
@@ -108,6 +181,7 @@ namespace BusinessManager
                 capTextBox.Text = "";
 
                 aggiornaListaAziende();
+                aggiornaComboBoxAziende(Azienda.getNextId() - 1, nomeAzienda);
                 MessageBox.Show("Azienda creata con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -139,17 +213,18 @@ namespace BusinessManager
                 // ASSEGNAZIONE CAMPI TESTUALI A VARIABILI LOCALI
                 string nomeCliente = nomeClienteTextBox.Text;
                 string cognomeCliente = cognomeClienteTextBox.Text;
-                string aziendaAssociata = aziendaAssociataClienteComboBox.SelectedValue.ToString();
+                string aziendaAssociata = "";
                 int idAziendaAssociata = -1;
                 Azienda azienda = null;
 
                 // VALIDAZIONE AZIENDA ASSOCIATA ED ESTRAZIONE RELATIVO ID
-                if (aziendaAssociata == null || aziendaAssociata.Length < 1)
+                if (aziendaAssociataClienteComboBox.SelectedItem == null)
                 {
                     throw new Exception("Selezionare un'azienda associata al cliente");
                 }
                 else
                 {
+                    aziendaAssociata = aziendaAssociataClienteComboBox.SelectedItem.ToString()!;
                     for (int i = 0; i < aziendaAssociata.Length; i++)
                     {
                         if (aziendaAssociata[i] == '.')
@@ -171,11 +246,12 @@ namespace BusinessManager
                 }
 
                 // INSERIMENTO CLIENTE IN LISTA CLIENTI E IN LISTA AZIENDA ASSOCIATA
-                Cliente nuovo = new Cliente(nomeCliente, cognomeCliente, destinazioneFirma);
+                Cliente nuovo = new Cliente(nomeCliente, cognomeCliente, destinazioneFirma, idAziendaAssociata);
                 clienti.Add(nuovo);
                 azienda.getClienti().Add(nuovo);
 
                 // RESET CAMPPI TESTUALI
+                dragAndDropFirmaLabel.Text = "Trascina qui\nla firma digitale";
                 nomeClienteTextBox.Text = "";
                 cognomeClienteTextBox.Text = "";
 
@@ -284,7 +360,10 @@ namespace BusinessManager
                 percorsoImmagineSelezionata = files[0];
 
                 // Aggiorna la Label con il nome del file e abilita il pulsante di salvataggio
-                dragAndDropLogoLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
+                if (creaAziendaPanel.Visible)
+                    dragAndDropLogoLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
+                else if (creaClientePanel.Visible)
+                    dragAndDropFirmaLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
             }
         }
     }

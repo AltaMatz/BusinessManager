@@ -19,7 +19,7 @@ namespace BusinessManager
         private List<Preventivo> preventivi = new List<Preventivo>();
         private List<Cliente> clienti = new List<Cliente>();
 
-        public Azienda (string nomeAzienda, string percorsoLogo, string nomeDirettore, string cognomeDirettore, string sedeVia, string sedeCivico, string sedePaese, string sedeCAP)
+        public Azienda (string nomeAzienda, string percorsoLogo, string nomeDirettore, string cognomeDirettore, string sedeVia, string sedeCivico, string sedePaese, string sedeCAP)    // COSTRUTTORE PER UTENTE
         {
             // ----------------------------------------------------------------------
             // NOME AZIENDA
@@ -78,6 +78,22 @@ namespace BusinessManager
             this.id = nextId;
             nextId++;
         }
+
+        public Azienda(int id, string nomeAzienda, string percorsoLogo, string nomeDirettore, string cognomeDirettore, string sedeVia, string sedeCivico, string sedePaese, string sedeCAP) // COSTRUTTORE PER JSON
+        {
+            this.id = id;
+            this.nomeAzienda = nomeAzienda;
+            this.percorsoLogo = percorsoLogo;
+            this.nomeDirettore = nomeDirettore;
+            this.cognomeDirettore = cognomeDirettore;
+            this.sedeVia = sedeVia;
+            this.sedeCivico = sedeCivico;
+            this.sedePaese = sedePaese;
+            this.sedeCAP = sedeCAP;
+            if (id >= nextId)
+                nextId = id + 1;
+        }
+
 
         // FUNZIONI SET
         public void setNomeAzienda(string nuovoNomeAzienda)

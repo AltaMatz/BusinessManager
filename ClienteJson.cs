@@ -10,6 +10,9 @@ namespace BusinessManager
         [JsonPropertyName("id")]
         public int Id { get; set; }
 
+        [JsonPropertyName("idAzienda")]
+        public int IdAzienda { get; set; }
+
         [JsonPropertyName("nomeCliente")]
         public string Nome { get; set; } = string.Empty;
 
