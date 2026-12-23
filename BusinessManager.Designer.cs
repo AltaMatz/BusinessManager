@@ -51,12 +51,22 @@
             creaClienteButton = new Button();
             creaPreventivoButton = new Button();
             creaClientePanel = new Panel();
+            aziendaAssociataClienteComboBox = new ComboBox();
+            dragAndDropFirmaLabel = new Label();
+            cognomeClienteLabel = new Label();
+            nomeClienteLabel = new Label();
+            nomeClienteTextBox = new TextBox();
+            creaClienteLabel = new Label();
+            cognomeClienteTextBox = new TextBox();
+            aziendaAssociataLabel = new Label();
             creaPreventivoPanel = new Panel();
             creaAziendaPanel.SuspendLayout();
+            creaClientePanel.SuspendLayout();
             SuspendLayout();
             // 
             // titleLabel
             // 
+            titleLabel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             titleLabel.AutoSize = true;
             titleLabel.BackColor = Color.Transparent;
             titleLabel.Font = new Font("Stencil", 48F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -74,8 +84,8 @@
             creaAziendaLabel.AutoSize = true;
             creaAziendaLabel.Font = new Font("Stencil", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
             creaAziendaLabel.ForeColor = Color.Lime;
-            creaAziendaLabel.Location = new Point(24, 20);
-            creaAziendaLabel.Margin = new Padding(15, 0, 0, 0);
+            creaAziendaLabel.Location = new Point(21, 20);
+            creaAziendaLabel.Margin = new Padding(20, 20, 0, 20);
             creaAziendaLabel.Name = "creaAziendaLabel";
             creaAziendaLabel.Size = new Size(611, 47);
             creaAziendaLabel.TabIndex = 1;
@@ -84,7 +94,7 @@
             // nomeAziendaTextBox
             // 
             nomeAziendaTextBox.Font = new Font("Yu Gothic UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            nomeAziendaTextBox.Location = new Point(24, 151);
+            nomeAziendaTextBox.Location = new Point(20, 152);
             nomeAziendaTextBox.Margin = new Padding(20, 10, 20, 10);
             nomeAziendaTextBox.MaxLength = 30;
             nomeAziendaTextBox.Name = "nomeAziendaTextBox";
@@ -96,7 +106,7 @@
             nomeAziendaLabel.AutoSize = true;
             nomeAziendaLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             nomeAziendaLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            nomeAziendaLabel.Location = new Point(24, 106);
+            nomeAziendaLabel.Location = new Point(21, 107);
             nomeAziendaLabel.Margin = new Padding(15, 20, 0, 0);
             nomeAziendaLabel.Name = "nomeAziendaLabel";
             nomeAziendaLabel.Size = new Size(226, 35);
@@ -108,7 +118,7 @@
             nomeDirettoreLabel.AutoSize = true;
             nomeDirettoreLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             nomeDirettoreLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            nomeDirettoreLabel.Location = new Point(24, 218);
+            nomeDirettoreLabel.Location = new Point(20, 219);
             nomeDirettoreLabel.Margin = new Padding(15, 10, 0, 0);
             nomeDirettoreLabel.Name = "nomeDirettoreLabel";
             nomeDirettoreLabel.Size = new Size(267, 35);
@@ -118,7 +128,7 @@
             // nomeDirettoreTextBox
             // 
             nomeDirettoreTextBox.Font = new Font("Yu Gothic UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            nomeDirettoreTextBox.Location = new Point(24, 263);
+            nomeDirettoreTextBox.Location = new Point(20, 264);
             nomeDirettoreTextBox.Margin = new Padding(20, 10, 20, 10);
             nomeDirettoreTextBox.MaxLength = 20;
             nomeDirettoreTextBox.Name = "nomeDirettoreTextBox";
@@ -130,7 +140,7 @@
             cognomeDirettoreLabel.AutoSize = true;
             cognomeDirettoreLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cognomeDirettoreLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            cognomeDirettoreLabel.Location = new Point(414, 218);
+            cognomeDirettoreLabel.Location = new Point(414, 219);
             cognomeDirettoreLabel.Margin = new Padding(15, 10, 0, 0);
             cognomeDirettoreLabel.Name = "cognomeDirettoreLabel";
             cognomeDirettoreLabel.Size = new Size(323, 35);
@@ -140,7 +150,7 @@
             // cognomeDirettoreTextBox
             // 
             cognomeDirettoreTextBox.Font = new Font("Yu Gothic UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cognomeDirettoreTextBox.Location = new Point(414, 263);
+            cognomeDirettoreTextBox.Location = new Point(414, 264);
             cognomeDirettoreTextBox.Margin = new Padding(20, 10, 20, 10);
             cognomeDirettoreTextBox.MaxLength = 20;
             cognomeDirettoreTextBox.Name = "cognomeDirettoreTextBox";
@@ -152,7 +162,7 @@
             viaLabel.AutoSize = true;
             viaLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             viaLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            viaLabel.Location = new Point(24, 330);
+            viaLabel.Location = new Point(20, 331);
             viaLabel.Margin = new Padding(15, 10, 0, 0);
             viaLabel.Name = "viaLabel";
             viaLabel.Size = new Size(64, 35);
@@ -162,7 +172,7 @@
             // viaTextBox
             // 
             viaTextBox.Font = new Font("Yu Gothic UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            viaTextBox.Location = new Point(24, 375);
+            viaTextBox.Location = new Point(20, 376);
             viaTextBox.Margin = new Padding(20, 10, 20, 10);
             viaTextBox.MaxLength = 30;
             viaTextBox.Name = "viaTextBox";
@@ -174,7 +184,7 @@
             civicoLabel.AutoSize = true;
             civicoLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             civicoLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            civicoLabel.Location = new Point(414, 330);
+            civicoLabel.Location = new Point(414, 331);
             civicoLabel.Margin = new Padding(15, 10, 0, 0);
             civicoLabel.Name = "civicoLabel";
             civicoLabel.Size = new Size(45, 35);
@@ -184,11 +194,11 @@
             // civicoTextBox
             // 
             civicoTextBox.Font = new Font("Yu Gothic UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            civicoTextBox.Location = new Point(414, 375);
+            civicoTextBox.Location = new Point(414, 376);
             civicoTextBox.Margin = new Padding(20, 10, 20, 10);
-            civicoTextBox.MaxLength = 3;
+            civicoTextBox.MaxLength = 5;
             civicoTextBox.Name = "civicoTextBox";
-            civicoTextBox.Size = new Size(50, 47);
+            civicoTextBox.Size = new Size(100, 47);
             civicoTextBox.TabIndex = 13;
             // 
             // paeseLabel
@@ -196,7 +206,7 @@
             paeseLabel.AutoSize = true;
             paeseLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             paeseLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            paeseLabel.Location = new Point(24, 442);
+            paeseLabel.Location = new Point(20, 443);
             paeseLabel.Margin = new Padding(15, 10, 0, 0);
             paeseLabel.Name = "paeseLabel";
             paeseLabel.Size = new Size(106, 35);
@@ -206,7 +216,7 @@
             // paeseTextBox
             // 
             paeseTextBox.Font = new Font("Yu Gothic UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            paeseTextBox.Location = new Point(24, 487);
+            paeseTextBox.Location = new Point(20, 488);
             paeseTextBox.Margin = new Padding(20, 10, 20, 10);
             paeseTextBox.MaxLength = 30;
             paeseTextBox.Name = "paeseTextBox";
@@ -218,7 +228,7 @@
             capLabel.AutoSize = true;
             capLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             capLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            capLabel.Location = new Point(414, 442);
+            capLabel.Location = new Point(414, 443);
             capLabel.Margin = new Padding(15, 10, 0, 0);
             capLabel.Name = "capLabel";
             capLabel.Size = new Size(71, 35);
@@ -242,7 +252,7 @@
             dragAndDropLogoLabel.Cursor = Cursors.No;
             dragAndDropLogoLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dragAndDropLogoLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            dragAndDropLogoLabel.Location = new Point(24, 554);
+            dragAndDropLogoLabel.Location = new Point(21, 554);
             dragAndDropLogoLabel.Margin = new Padding(15, 10, 0, 10);
             dragAndDropLogoLabel.Name = "dragAndDropLogoLabel";
             dragAndDropLogoLabel.Size = new Size(740, 229);
@@ -258,7 +268,7 @@
             confermaCreazioneButton.Cursor = Cursors.Hand;
             confermaCreazioneButton.Font = new Font("Stencil", 28.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
             confermaCreazioneButton.ForeColor = Color.Lime;
-            confermaCreazioneButton.Location = new Point(24, 803);
+            confermaCreazioneButton.Location = new Point(45, 925);
             confermaCreazioneButton.Margin = new Padding(15, 10, 0, 15);
             confermaCreazioneButton.Name = "confermaCreazioneButton";
             confermaCreazioneButton.Size = new Size(740, 81);
@@ -269,7 +279,6 @@
             // 
             // creaAziendaPanel
             // 
-            creaAziendaPanel.Controls.Add(confermaCreazioneButton);
             creaAziendaPanel.Controls.Add(creaAziendaLabel);
             creaAziendaPanel.Controls.Add(nomeAziendaLabel);
             creaAziendaPanel.Controls.Add(nomeAziendaTextBox);
@@ -293,6 +302,7 @@
             // 
             // creaAziendaButton
             // 
+            creaAziendaButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             creaAziendaButton.Cursor = Cursors.Hand;
             creaAziendaButton.Font = new Font("Stencil", 12F);
             creaAziendaButton.Location = new Point(1696, 49);
@@ -306,6 +316,7 @@
             // 
             // creaClienteButton
             // 
+            creaClienteButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             creaClienteButton.Cursor = Cursors.Hand;
             creaClienteButton.Font = new Font("Stencil", 12F);
             creaClienteButton.Location = new Point(1504, 49);
@@ -319,6 +330,7 @@
             // 
             // creaPreventivoButton
             // 
+            creaPreventivoButton.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             creaPreventivoButton.Cursor = Cursors.Hand;
             creaPreventivoButton.Font = new Font("Stencil", 12F);
             creaPreventivoButton.Location = new Point(1312, 49);
@@ -332,10 +344,114 @@
             // 
             // creaClientePanel
             // 
+            creaClientePanel.Controls.Add(aziendaAssociataClienteComboBox);
+            creaClientePanel.Controls.Add(dragAndDropFirmaLabel);
+            creaClientePanel.Controls.Add(cognomeClienteLabel);
+            creaClientePanel.Controls.Add(nomeClienteLabel);
+            creaClientePanel.Controls.Add(nomeClienteTextBox);
+            creaClientePanel.Controls.Add(creaClienteLabel);
+            creaClientePanel.Controls.Add(cognomeClienteTextBox);
+            creaClientePanel.Controls.Add(aziendaAssociataLabel);
             creaClientePanel.Location = new Point(24, 122);
             creaClientePanel.Name = "creaClientePanel";
             creaClientePanel.Size = new Size(806, 899);
             creaClientePanel.TabIndex = 24;
+            creaClientePanel.Visible = false;
+            // 
+            // aziendaAssociataClienteComboBox
+            // 
+            aziendaAssociataClienteComboBox.Font = new Font("Yu Gothic UI", 18F);
+            aziendaAssociataClienteComboBox.FormattingEnabled = true;
+            aziendaAssociataClienteComboBox.Location = new Point(21, 274);
+            aziendaAssociataClienteComboBox.Margin = new Padding(20, 10, 20, 10);
+            aziendaAssociataClienteComboBox.Name = "aziendaAssociataClienteComboBox";
+            aziendaAssociataClienteComboBox.Size = new Size(350, 49);
+            aziendaAssociataClienteComboBox.TabIndex = 21;
+            // 
+            // dragAndDropFirmaLabel
+            // 
+            dragAndDropFirmaLabel.AllowDrop = true;
+            dragAndDropFirmaLabel.BorderStyle = BorderStyle.Fixed3D;
+            dragAndDropFirmaLabel.Cursor = Cursors.No;
+            dragAndDropFirmaLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dragAndDropFirmaLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            dragAndDropFirmaLabel.Location = new Point(21, 554);
+            dragAndDropFirmaLabel.Margin = new Padding(15, 10, 0, 10);
+            dragAndDropFirmaLabel.Name = "dragAndDropFirmaLabel";
+            dragAndDropFirmaLabel.Size = new Size(740, 229);
+            dragAndDropFirmaLabel.TabIndex = 19;
+            dragAndDropFirmaLabel.Text = "Trascina qui\r\nla firma digitale";
+            dragAndDropFirmaLabel.TextAlign = ContentAlignment.MiddleCenter;
+            dragAndDropFirmaLabel.DragDrop += dragAndDropLogoLabel_DragDrop;
+            dragAndDropFirmaLabel.DragEnter += dragAndDropLogoLabel_DragEnter;
+            // 
+            // cognomeClienteLabel
+            // 
+            cognomeClienteLabel.AutoSize = true;
+            cognomeClienteLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cognomeClienteLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            cognomeClienteLabel.Location = new Point(414, 107);
+            cognomeClienteLabel.Margin = new Padding(15, 20, 0, 0);
+            cognomeClienteLabel.Name = "cognomeClienteLabel";
+            cognomeClienteLabel.Size = new Size(279, 35);
+            cognomeClienteLabel.TabIndex = 7;
+            cognomeClienteLabel.Text = "Cognome Cliente";
+            // 
+            // nomeClienteLabel
+            // 
+            nomeClienteLabel.AutoSize = true;
+            nomeClienteLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            nomeClienteLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            nomeClienteLabel.Location = new Point(21, 107);
+            nomeClienteLabel.Margin = new Padding(15, 20, 0, 0);
+            nomeClienteLabel.Name = "nomeClienteLabel";
+            nomeClienteLabel.Size = new Size(223, 35);
+            nomeClienteLabel.TabIndex = 4;
+            nomeClienteLabel.Text = "Nome Cliente";
+            // 
+            // nomeClienteTextBox
+            // 
+            nomeClienteTextBox.Font = new Font("Yu Gothic UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            nomeClienteTextBox.Location = new Point(21, 152);
+            nomeClienteTextBox.Margin = new Padding(20, 10, 20, 10);
+            nomeClienteTextBox.MaxLength = 30;
+            nomeClienteTextBox.Name = "nomeClienteTextBox";
+            nomeClienteTextBox.Size = new Size(350, 47);
+            nomeClienteTextBox.TabIndex = 5;
+            // 
+            // creaClienteLabel
+            // 
+            creaClienteLabel.AutoSize = true;
+            creaClienteLabel.Font = new Font("Stencil", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            creaClienteLabel.ForeColor = Color.Lime;
+            creaClienteLabel.Location = new Point(20, 20);
+            creaClienteLabel.Margin = new Padding(20, 20, 0, 20);
+            creaClienteLabel.Name = "creaClienteLabel";
+            creaClienteLabel.Size = new Size(605, 47);
+            creaClienteLabel.TabIndex = 2;
+            creaClienteLabel.Text = "INFORMAZIONI NUOVO CLIENTE";
+            // 
+            // cognomeClienteTextBox
+            // 
+            cognomeClienteTextBox.Font = new Font("Yu Gothic UI", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cognomeClienteTextBox.Location = new Point(414, 152);
+            cognomeClienteTextBox.Margin = new Padding(20, 10, 20, 10);
+            cognomeClienteTextBox.MaxLength = 30;
+            cognomeClienteTextBox.Name = "cognomeClienteTextBox";
+            cognomeClienteTextBox.Size = new Size(350, 47);
+            cognomeClienteTextBox.TabIndex = 6;
+            // 
+            // aziendaAssociataLabel
+            // 
+            aziendaAssociataLabel.AutoSize = true;
+            aziendaAssociataLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            aziendaAssociataLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            aziendaAssociataLabel.Location = new Point(20, 229);
+            aziendaAssociataLabel.Margin = new Padding(15, 20, 0, 0);
+            aziendaAssociataLabel.Name = "aziendaAssociataLabel";
+            aziendaAssociataLabel.Size = new Size(304, 35);
+            aziendaAssociataLabel.TabIndex = 20;
+            aziendaAssociataLabel.Text = "Azienda associata";
             // 
             // creaPreventivoPanel
             // 
@@ -343,6 +459,7 @@
             creaPreventivoPanel.Name = "creaPreventivoPanel";
             creaPreventivoPanel.Size = new Size(806, 896);
             creaPreventivoPanel.TabIndex = 25;
+            creaPreventivoPanel.Visible = false;
             // 
             // BusinessManager
             // 
@@ -352,16 +469,19 @@
             BackColor = Color.Black;
             ClientSize = new Size(1902, 1033);
             Controls.Add(titleLabel);
+            Controls.Add(confermaCreazioneButton);
             Controls.Add(creaPreventivoButton);
             Controls.Add(creaClienteButton);
             Controls.Add(creaAziendaButton);
+            Controls.Add(creaClientePanel);
             Controls.Add(creaAziendaPanel);
             Controls.Add(creaPreventivoPanel);
-            Controls.Add(creaClientePanel);
             Name = "BusinessManager";
             Text = "BM - Business Manager";
             creaAziendaPanel.ResumeLayout(false);
             creaAziendaPanel.PerformLayout();
+            creaClientePanel.ResumeLayout(false);
+            creaClientePanel.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -392,5 +512,13 @@
         private Button creaPreventivoButton;
         private Panel creaClientePanel;
         private Panel creaPreventivoPanel;
+        private Label creaClienteLabel;
+        private Label nomeClienteLabel;
+        private Label cognomeClienteLabel;
+        private TextBox cognomeClienteTextBox;
+        private TextBox nomeClienteTextBox;
+        private Label dragAndDropFirmaLabel;
+        private Label aziendaAssociataLabel;
+        private ComboBox aziendaAssociataClienteComboBox;
     }
 }

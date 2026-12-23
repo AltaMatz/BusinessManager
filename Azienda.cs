@@ -77,7 +77,6 @@ namespace BusinessManager
 
             this.id = nextId;
             nextId++;
-            MessageBox.Show("Azienda creata con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         // FUNZIONI SET

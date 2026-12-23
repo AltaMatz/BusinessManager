@@ -12,7 +12,7 @@ namespace BusinessManager
         private string cognome;
         private string percorsoFirma;
 
-        public Cliente (int id, string nome, string cognome, string percorsoFirma)
+        public Cliente (string nome, string cognome, string percorsoFirma)
         {
             if (nome == null || nome.Length < 1)
                 throw new Exception("Il nome del cliente non può essere vuoto");
@@ -54,6 +54,10 @@ namespace BusinessManager
         public int getId()
         {
             return this.id;
+        }
+        public static int getNextId()
+        {
+            return nextId;
         }
         public string getNome()
         {

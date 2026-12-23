@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <Folder Include="database\logo\" />
+    <Folder Include="database\firma\" />
   </ItemGroup>
 
 </Project>
