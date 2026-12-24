@@ -21,5 +21,8 @@ namespace BusinessManager
 
         [JsonPropertyName("stato")]
         public int Stato { get; set; } = 0;
+
+        [JsonPropertyName("idAzienda")]
+        public int IdAzienda { get; set; }
     }
 }

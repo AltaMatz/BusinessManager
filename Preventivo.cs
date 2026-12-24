@@ -12,8 +12,9 @@ namespace BusinessManager
         private decimal prezzo;
         private string descrizione;
         private int stato;              // 0 = IN ATTESA | 1 = ACCETTATO | 2 = RIFIUTATO
+        private int idAzienda;
 
-        public Preventivo (int idCliente, decimal prezzo, string descrizione)
+        public Preventivo (int idCliente, decimal prezzo, string descrizione, int idAzienda)    // COSTRUTTORE PER UTENTE
         {
             this.idCliente = idCliente;
 
@@ -28,9 +29,21 @@ namespace BusinessManager
                 this.descrizione = descrizione;
 
             this.stato = 0;
-
+            this.idAzienda = idAzienda;
             this.id = nextId;
             nextId++;
+        }
+
+        public Preventivo (int id, int idCliente, decimal prezzo, string descrizione, int stato, int idAzienda)    // COSTRUTTORE PER JSON
+        {
+            this.id = id;
+            this.idCliente = idCliente;
+            this.prezzo = prezzo;
+            this.descrizione = descrizione;
+            this.stato = stato;
+            this.idAzienda = idAzienda;
+            if (id >= nextId)
+                nextId = id + 1;
         }
 
         // FUNZIONI SET
@@ -76,6 +89,10 @@ namespace BusinessManager
         public int getStato()
         {
             return this.stato;
+        }
+        public int getIdAzienda()
+        {
+            return this.idAzienda;
         }
     }
 }

@@ -51,17 +51,26 @@
             creaClienteButton = new Button();
             creaPreventivoButton = new Button();
             creaClientePanel = new Panel();
-            aziendaAssociataClienteComboBox = new ComboBox();
-            dragAndDropFirmaLabel = new Label();
-            cognomeClienteLabel = new Label();
+            creaClienteLabel = new Label();
             nomeClienteLabel = new Label();
             nomeClienteTextBox = new TextBox();
-            creaClienteLabel = new Label();
+            cognomeClienteLabel = new Label();
             cognomeClienteTextBox = new TextBox();
             aziendaAssociataLabel = new Label();
+            aziendaAssociataClienteComboBox = new ComboBox();
+            dragAndDropFirmaLabel = new Label();
             creaPreventivoPanel = new Panel();
+            descrizionePreventivoTextBox = new TextBox();
+            descrizionePreventivoLabel = new Label();
+            clienteAssociatoPreventivoComboBox = new ComboBox();
+            clienteAssociatoLabel = new Label();
+            prezzoPreventivoTextBox = new NumericUpDown();
+            creaPreventivoLabel = new Label();
+            prezzoPreventivoLabel = new Label();
             creaAziendaPanel.SuspendLayout();
             creaClientePanel.SuspendLayout();
+            creaPreventivoPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)prezzoPreventivoTextBox).BeginInit();
             SuspendLayout();
             // 
             // titleLabel
@@ -264,6 +273,7 @@
             // 
             // confermaCreazioneButton
             // 
+            confermaCreazioneButton.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             confermaCreazioneButton.BackColor = Color.Black;
             confermaCreazioneButton.Cursor = Cursors.Hand;
             confermaCreazioneButton.Font = new Font("Stencil", 28.2F, FontStyle.Regular, GraphicsUnit.Point, 0);
@@ -297,7 +307,7 @@
             creaAziendaPanel.Controls.Add(dragAndDropLogoLabel);
             creaAziendaPanel.Location = new Point(24, 122);
             creaAziendaPanel.Name = "creaAziendaPanel";
-            creaAziendaPanel.Size = new Size(806, 899);
+            creaAziendaPanel.Size = new Size(806, 884);
             creaAziendaPanel.TabIndex = 20;
             // 
             // creaAziendaButton
@@ -310,7 +320,7 @@
             creaAziendaButton.Name = "creaAziendaButton";
             creaAziendaButton.Size = new Size(182, 40);
             creaAziendaButton.TabIndex = 21;
-            creaAziendaButton.Text = "CREA AZIENDA";
+            creaAziendaButton.Text = "+ AZIENDA";
             creaAziendaButton.UseVisualStyleBackColor = true;
             creaAziendaButton.Click += creaAziendaButton_Click;
             // 
@@ -324,7 +334,7 @@
             creaClienteButton.Name = "creaClienteButton";
             creaClienteButton.Size = new Size(182, 40);
             creaClienteButton.TabIndex = 22;
-            creaClienteButton.Text = "CREA CLIENTE";
+            creaClienteButton.Text = "+ CLIENTE";
             creaClienteButton.UseVisualStyleBackColor = true;
             creaClienteButton.Click += creaClienteButton_Click;
             // 
@@ -344,58 +354,31 @@
             // 
             // creaClientePanel
             // 
-            creaClientePanel.Controls.Add(aziendaAssociataClienteComboBox);
-            creaClientePanel.Controls.Add(dragAndDropFirmaLabel);
-            creaClientePanel.Controls.Add(cognomeClienteLabel);
+            creaClientePanel.Controls.Add(creaClienteLabel);
             creaClientePanel.Controls.Add(nomeClienteLabel);
             creaClientePanel.Controls.Add(nomeClienteTextBox);
-            creaClientePanel.Controls.Add(creaClienteLabel);
+            creaClientePanel.Controls.Add(cognomeClienteLabel);
             creaClientePanel.Controls.Add(cognomeClienteTextBox);
             creaClientePanel.Controls.Add(aziendaAssociataLabel);
+            creaClientePanel.Controls.Add(aziendaAssociataClienteComboBox);
+            creaClientePanel.Controls.Add(dragAndDropFirmaLabel);
             creaClientePanel.Location = new Point(24, 122);
             creaClientePanel.Name = "creaClientePanel";
-            creaClientePanel.Size = new Size(806, 899);
+            creaClientePanel.Size = new Size(806, 884);
             creaClientePanel.TabIndex = 24;
             creaClientePanel.Visible = false;
             // 
-            // aziendaAssociataClienteComboBox
+            // creaClienteLabel
             // 
-            aziendaAssociataClienteComboBox.Font = new Font("Yu Gothic UI", 18F);
-            aziendaAssociataClienteComboBox.FormattingEnabled = true;
-            aziendaAssociataClienteComboBox.Location = new Point(21, 274);
-            aziendaAssociataClienteComboBox.Margin = new Padding(20, 10, 20, 10);
-            aziendaAssociataClienteComboBox.Name = "aziendaAssociataClienteComboBox";
-            aziendaAssociataClienteComboBox.Size = new Size(350, 49);
-            aziendaAssociataClienteComboBox.TabIndex = 21;
-            // 
-            // dragAndDropFirmaLabel
-            // 
-            dragAndDropFirmaLabel.AllowDrop = true;
-            dragAndDropFirmaLabel.BorderStyle = BorderStyle.Fixed3D;
-            dragAndDropFirmaLabel.Cursor = Cursors.No;
-            dragAndDropFirmaLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dragAndDropFirmaLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            dragAndDropFirmaLabel.Location = new Point(21, 554);
-            dragAndDropFirmaLabel.Margin = new Padding(15, 10, 0, 10);
-            dragAndDropFirmaLabel.Name = "dragAndDropFirmaLabel";
-            dragAndDropFirmaLabel.Size = new Size(740, 229);
-            dragAndDropFirmaLabel.TabIndex = 19;
-            dragAndDropFirmaLabel.Text = "Trascina qui\r\nla firma digitale";
-            dragAndDropFirmaLabel.TextAlign = ContentAlignment.MiddleCenter;
-            dragAndDropFirmaLabel.DragDrop += dragAndDropLogoLabel_DragDrop;
-            dragAndDropFirmaLabel.DragEnter += dragAndDropLogoLabel_DragEnter;
-            // 
-            // cognomeClienteLabel
-            // 
-            cognomeClienteLabel.AutoSize = true;
-            cognomeClienteLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cognomeClienteLabel.ForeColor = Color.FromArgb(0, 192, 0);
-            cognomeClienteLabel.Location = new Point(414, 107);
-            cognomeClienteLabel.Margin = new Padding(15, 20, 0, 0);
-            cognomeClienteLabel.Name = "cognomeClienteLabel";
-            cognomeClienteLabel.Size = new Size(279, 35);
-            cognomeClienteLabel.TabIndex = 7;
-            cognomeClienteLabel.Text = "Cognome Cliente";
+            creaClienteLabel.AutoSize = true;
+            creaClienteLabel.Font = new Font("Stencil", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            creaClienteLabel.ForeColor = Color.Lime;
+            creaClienteLabel.Location = new Point(20, 20);
+            creaClienteLabel.Margin = new Padding(20, 20, 0, 20);
+            creaClienteLabel.Name = "creaClienteLabel";
+            creaClienteLabel.Size = new Size(605, 47);
+            creaClienteLabel.TabIndex = 2;
+            creaClienteLabel.Text = "INFORMAZIONI NUOVO CLIENTE";
             // 
             // nomeClienteLabel
             // 
@@ -419,17 +402,17 @@
             nomeClienteTextBox.Size = new Size(350, 47);
             nomeClienteTextBox.TabIndex = 5;
             // 
-            // creaClienteLabel
+            // cognomeClienteLabel
             // 
-            creaClienteLabel.AutoSize = true;
-            creaClienteLabel.Font = new Font("Stencil", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            creaClienteLabel.ForeColor = Color.Lime;
-            creaClienteLabel.Location = new Point(20, 20);
-            creaClienteLabel.Margin = new Padding(20, 20, 0, 20);
-            creaClienteLabel.Name = "creaClienteLabel";
-            creaClienteLabel.Size = new Size(605, 47);
-            creaClienteLabel.TabIndex = 2;
-            creaClienteLabel.Text = "INFORMAZIONI NUOVO CLIENTE";
+            cognomeClienteLabel.AutoSize = true;
+            cognomeClienteLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cognomeClienteLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            cognomeClienteLabel.Location = new Point(414, 107);
+            cognomeClienteLabel.Margin = new Padding(15, 20, 0, 0);
+            cognomeClienteLabel.Name = "cognomeClienteLabel";
+            cognomeClienteLabel.Size = new Size(279, 35);
+            cognomeClienteLabel.TabIndex = 7;
+            cognomeClienteLabel.Text = "Cognome Cliente";
             // 
             // cognomeClienteTextBox
             // 
@@ -453,13 +436,140 @@
             aziendaAssociataLabel.TabIndex = 20;
             aziendaAssociataLabel.Text = "Azienda associata";
             // 
+            // aziendaAssociataClienteComboBox
+            // 
+            aziendaAssociataClienteComboBox.DropDownHeight = 300;
+            aziendaAssociataClienteComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            aziendaAssociataClienteComboBox.DropDownWidth = 450;
+            aziendaAssociataClienteComboBox.Font = new Font("Yu Gothic UI", 18F);
+            aziendaAssociataClienteComboBox.FormattingEnabled = true;
+            aziendaAssociataClienteComboBox.IntegralHeight = false;
+            aziendaAssociataClienteComboBox.Location = new Point(21, 274);
+            aziendaAssociataClienteComboBox.Margin = new Padding(20, 10, 20, 10);
+            aziendaAssociataClienteComboBox.MaxDropDownItems = 100;
+            aziendaAssociataClienteComboBox.Name = "aziendaAssociataClienteComboBox";
+            aziendaAssociataClienteComboBox.Size = new Size(350, 49);
+            aziendaAssociataClienteComboBox.TabIndex = 21;
+            // 
+            // dragAndDropFirmaLabel
+            // 
+            dragAndDropFirmaLabel.AllowDrop = true;
+            dragAndDropFirmaLabel.BorderStyle = BorderStyle.Fixed3D;
+            dragAndDropFirmaLabel.Cursor = Cursors.No;
+            dragAndDropFirmaLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dragAndDropFirmaLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            dragAndDropFirmaLabel.Location = new Point(21, 554);
+            dragAndDropFirmaLabel.Margin = new Padding(15, 10, 0, 10);
+            dragAndDropFirmaLabel.Name = "dragAndDropFirmaLabel";
+            dragAndDropFirmaLabel.Size = new Size(740, 229);
+            dragAndDropFirmaLabel.TabIndex = 19;
+            dragAndDropFirmaLabel.Text = "Trascina qui\r\nla firma digitale";
+            dragAndDropFirmaLabel.TextAlign = ContentAlignment.MiddleCenter;
+            dragAndDropFirmaLabel.DragDrop += dragAndDropLogoLabel_DragDrop;
+            dragAndDropFirmaLabel.DragEnter += dragAndDropLogoLabel_DragEnter;
+            // 
             // creaPreventivoPanel
             // 
+            creaPreventivoPanel.Controls.Add(descrizionePreventivoTextBox);
+            creaPreventivoPanel.Controls.Add(descrizionePreventivoLabel);
+            creaPreventivoPanel.Controls.Add(clienteAssociatoPreventivoComboBox);
+            creaPreventivoPanel.Controls.Add(clienteAssociatoLabel);
+            creaPreventivoPanel.Controls.Add(prezzoPreventivoTextBox);
+            creaPreventivoPanel.Controls.Add(creaPreventivoLabel);
+            creaPreventivoPanel.Controls.Add(prezzoPreventivoLabel);
             creaPreventivoPanel.Location = new Point(24, 122);
             creaPreventivoPanel.Name = "creaPreventivoPanel";
-            creaPreventivoPanel.Size = new Size(806, 896);
+            creaPreventivoPanel.Size = new Size(806, 884);
             creaPreventivoPanel.TabIndex = 25;
             creaPreventivoPanel.Visible = false;
+            // 
+            // descrizionePreventivoTextBox
+            // 
+            descrizionePreventivoTextBox.AcceptsReturn = true;
+            descrizionePreventivoTextBox.Font = new Font("Yu Gothic UI", 18F);
+            descrizionePreventivoTextBox.Location = new Point(20, 274);
+            descrizionePreventivoTextBox.Margin = new Padding(20, 10, 20, 20);
+            descrizionePreventivoTextBox.MaxLength = 1000;
+            descrizionePreventivoTextBox.Multiline = true;
+            descrizionePreventivoTextBox.Name = "descrizionePreventivoTextBox";
+            descrizionePreventivoTextBox.ScrollBars = ScrollBars.Vertical;
+            descrizionePreventivoTextBox.Size = new Size(741, 235);
+            descrizionePreventivoTextBox.TabIndex = 13;
+            // 
+            // descrizionePreventivoLabel
+            // 
+            descrizionePreventivoLabel.AutoSize = true;
+            descrizionePreventivoLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            descrizionePreventivoLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            descrizionePreventivoLabel.Location = new Point(20, 229);
+            descrizionePreventivoLabel.Margin = new Padding(15, 20, 0, 0);
+            descrizionePreventivoLabel.Name = "descrizionePreventivoLabel";
+            descrizionePreventivoLabel.Size = new Size(205, 35);
+            descrizionePreventivoLabel.TabIndex = 12;
+            descrizionePreventivoLabel.Text = "Descrizione";
+            // 
+            // clienteAssociatoPreventivoComboBox
+            // 
+            clienteAssociatoPreventivoComboBox.DropDownHeight = 300;
+            clienteAssociatoPreventivoComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
+            clienteAssociatoPreventivoComboBox.DropDownWidth = 450;
+            clienteAssociatoPreventivoComboBox.Font = new Font("Yu Gothic UI", 18F);
+            clienteAssociatoPreventivoComboBox.FormattingEnabled = true;
+            clienteAssociatoPreventivoComboBox.IntegralHeight = false;
+            clienteAssociatoPreventivoComboBox.Location = new Point(410, 150);
+            clienteAssociatoPreventivoComboBox.Margin = new Padding(20, 10, 20, 10);
+            clienteAssociatoPreventivoComboBox.MaxDropDownItems = 100;
+            clienteAssociatoPreventivoComboBox.Name = "clienteAssociatoPreventivoComboBox";
+            clienteAssociatoPreventivoComboBox.Size = new Size(351, 49);
+            clienteAssociatoPreventivoComboBox.TabIndex = 11;
+            // 
+            // clienteAssociatoLabel
+            // 
+            clienteAssociatoLabel.AutoSize = true;
+            clienteAssociatoLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            clienteAssociatoLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            clienteAssociatoLabel.Location = new Point(410, 107);
+            clienteAssociatoLabel.Margin = new Padding(15, 20, 0, 0);
+            clienteAssociatoLabel.Name = "clienteAssociatoLabel";
+            clienteAssociatoLabel.Size = new Size(135, 35);
+            clienteAssociatoLabel.TabIndex = 10;
+            clienteAssociatoLabel.Text = "Cliente";
+            // 
+            // prezzoPreventivoTextBox
+            // 
+            prezzoPreventivoTextBox.DecimalPlaces = 2;
+            prezzoPreventivoTextBox.Font = new Font("Yu Gothic UI", 18F);
+            prezzoPreventivoTextBox.Increment = new decimal(new int[] { 10, 0, 0, 0 });
+            prezzoPreventivoTextBox.Location = new Point(20, 152);
+            prezzoPreventivoTextBox.Margin = new Padding(20, 10, 20, 10);
+            prezzoPreventivoTextBox.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            prezzoPreventivoTextBox.Name = "prezzoPreventivoTextBox";
+            prezzoPreventivoTextBox.Size = new Size(351, 47);
+            prezzoPreventivoTextBox.TabIndex = 9;
+            // 
+            // creaPreventivoLabel
+            // 
+            creaPreventivoLabel.AutoSize = true;
+            creaPreventivoLabel.Font = new Font("Stencil", 24F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            creaPreventivoLabel.ForeColor = Color.Lime;
+            creaPreventivoLabel.Location = new Point(20, 20);
+            creaPreventivoLabel.Margin = new Padding(20, 20, 0, 20);
+            creaPreventivoLabel.Name = "creaPreventivoLabel";
+            creaPreventivoLabel.Size = new Size(687, 47);
+            creaPreventivoLabel.TabIndex = 6;
+            creaPreventivoLabel.Text = "INFORMAZIONI NUOVO PREVENTIVO";
+            // 
+            // prezzoPreventivoLabel
+            // 
+            prezzoPreventivoLabel.AutoSize = true;
+            prezzoPreventivoLabel.Font = new Font("Stencil", 18F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            prezzoPreventivoLabel.ForeColor = Color.FromArgb(0, 192, 0);
+            prezzoPreventivoLabel.Location = new Point(21, 107);
+            prezzoPreventivoLabel.Margin = new Padding(15, 20, 0, 0);
+            prezzoPreventivoLabel.Name = "prezzoPreventivoLabel";
+            prezzoPreventivoLabel.Size = new Size(124, 35);
+            prezzoPreventivoLabel.TabIndex = 7;
+            prezzoPreventivoLabel.Text = "Prezzo";
             // 
             // BusinessManager
             // 
@@ -473,15 +583,18 @@
             Controls.Add(creaPreventivoButton);
             Controls.Add(creaClienteButton);
             Controls.Add(creaAziendaButton);
+            Controls.Add(creaPreventivoPanel);
             Controls.Add(creaClientePanel);
             Controls.Add(creaAziendaPanel);
-            Controls.Add(creaPreventivoPanel);
             Name = "BusinessManager";
             Text = "BM - Business Manager";
             creaAziendaPanel.ResumeLayout(false);
             creaAziendaPanel.PerformLayout();
             creaClientePanel.ResumeLayout(false);
             creaClientePanel.PerformLayout();
+            creaPreventivoPanel.ResumeLayout(false);
+            creaPreventivoPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)prezzoPreventivoTextBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -520,5 +633,12 @@
         private Label dragAndDropFirmaLabel;
         private Label aziendaAssociataLabel;
         private ComboBox aziendaAssociataClienteComboBox;
+        private Label prezzoPreventivoLabel;
+        private Label creaPreventivoLabel;
+        private NumericUpDown prezzoPreventivoTextBox;
+        private Label clienteAssociatoLabel;
+        private TextBox descrizionePreventivoTextBox;
+        private Label descrizionePreventivoLabel;
+        private ComboBox clienteAssociatoPreventivoComboBox;
     }
 }

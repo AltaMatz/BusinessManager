@@ -11,6 +11,7 @@ namespace BusinessManager
             // DESERIALIZZAZIONE JSON E AGGIUNTA DATI NELLE LISTE
             deserializzaAziende();
             deserializzaClienti();
+            deserializzaPreventivi();
         }
 
         // LISTE DATI (AZIENDE, CLIENTI, PREVENTIVI)
@@ -30,115 +31,9 @@ namespace BusinessManager
         private string percorsoCartellaLogo = Path.Combine("database", "logo");    // PERCORSO CARTELLA LOGO (percorso di base + "logo")
         private string percorsoImmagineSelezionata = string.Empty;  // PERCORSO IMMAGINE LOGO (nel "bin")
 
-        private void aggiornaListaAziende() // AGGIUNTA A "aziende.json" DELLE AZIENDE CREATE
-        {
-            for (int i=0; i< aziende.Count; i++)
-            {
-                listaSerializzazioneAzienda.Add(new AziendaJson
-                {
-                    Id = aziende[i].getId(),
-                    NomeAzienda = aziende[i].getNomeAzienda(),
-                    PercorsoLogo = aziende[i].getPercorsoLogo(),
-                    NomeDirettore = aziende[i].getNomeDirettore(),
-                    CognomeDirettore = aziende[i].getCognomeDirettore(),
-                    Via = aziende[i].getSedeVia(),
-                    Civico = aziende[i].getSedeCivico(),
-                    Paese = aziende[i].getSedePaese(),
-                    Cap = aziende[i].getSedeCAP()
-                });
-            }
 
-            string destinazione = Path.Combine(AppContext.BaseDirectory, "database", "aziende.json");
-            string json = JsonSerializer.Serialize(listaSerializzazioneAzienda, opzioniJson);
-            File.WriteAllText(destinazione, json);
-
-            listaSerializzazioneAzienda.Clear();
-        }
-
-        private void deserializzaAziende()
-        {
-            string percorsoFile = Path.Combine(AppContext.BaseDirectory, "database", "aziende.json");
-            if (File.Exists(percorsoFile))
-            {
-                string json = File.ReadAllText(percorsoFile);
-                List<AziendaJson> listaAziendeJson = JsonSerializer.Deserialize<List<AziendaJson>>(json);
-                foreach (var aziendaJson in listaAziendeJson)
-                {
-                    Azienda azienda = new Azienda(
-                        aziendaJson.Id,
-                        aziendaJson.NomeAzienda,
-                        aziendaJson.PercorsoLogo,
-                        aziendaJson.NomeDirettore,
-                        aziendaJson.CognomeDirettore,
-                        aziendaJson.Via,
-                        aziendaJson.Civico,
-                        aziendaJson.Paese,
-                        aziendaJson.Cap
-                    );
-                    aziende.Add(azienda);
-                    aggiornaComboBoxAziende(aziendaJson.Id, aziendaJson.NomeAzienda);
-                }
-            }
-        }
-
-        private void aggiornaComboBoxAziende(int id, string nome)
-        {
-            aziendaAssociataClienteComboBox.Items.Add(id + ". " + nome);
-        }
-
-        private void aggiornaListaClienti() // AGGIUNTA A "clienti.json" DEI CLIENTI CREATI
-        {
-            for (int i = 0; i < clienti.Count; i++)
-            {
-                listaSerializzazioneCliente.Add(new ClienteJson
-                {
-                    Id = clienti[i].getId(),
-                    IdAzienda = clienti[i].getIdAzienda(),
-                    Nome = clienti[i].getNome(),
-                    Cognome = clienti[i].getCognome(),
-                    PercorsoFirma = clienti[i].getPercorsoFirma()
-                });
-            }
-
-            string destinazione = Path.Combine(AppContext.BaseDirectory, "database", "clienti.json");
-            string json = JsonSerializer.Serialize(listaSerializzazioneCliente, opzioniJson);
-            File.WriteAllText(destinazione, json);
-
-            listaSerializzazioneCliente.Clear();
-        }
-
-        private void deserializzaClienti()
-        {
-            string percorsoFile = Path.Combine(AppContext.BaseDirectory, "database", "clienti.json");
-            if (File.Exists(percorsoFile))
-            {
-                string json = File.ReadAllText(percorsoFile);
-                List<ClienteJson> listaClientiJson = JsonSerializer.Deserialize<List<ClienteJson>>(json);
-                foreach (var clienteJson in listaClientiJson)
-                {
-                    Cliente cliente = new Cliente(
-                        clienteJson.Id,
-                        clienteJson.Nome,
-                        clienteJson.Cognome,
-                        clienteJson.PercorsoFirma,
-                        clienteJson.IdAzienda
-                    );
-                    clienti.Add(cliente);
-
-                    // AGGIUNTA CLIENTE ALLA LISTA DELL'AZIENDA ASSOCIATA
-                    for (int i = 0; i < aziende.Count; i++)
-                    {
-                        if (aziende[i].getId() == clienteJson.IdAzienda)
-                        {
-                            aziende[i].getClienti().Add(cliente);
-                            break;
-                        }
-                    }
-                }
-            }
-        }
-
-        private void creaAzienda()  // VALIDAZIONE DATI INSERITI NUOVA AZIENDA
+        // FUNZIONI PER AZIENDE
+        private void creaAzienda()  // VALIDAZIONE DATIA
         {
             if (string.IsNullOrWhiteSpace(percorsoImmagineSelezionata) || !File.Exists(percorsoImmagineSelezionata))
             {
@@ -190,7 +85,64 @@ namespace BusinessManager
             }
         }
 
-        private void creaCliente()  // VALIDAZIONE DATI INSERITI NUOVO CLIENTE
+        private void aggiornaListaAziende() // AGGIUNTA A "aziende.json"
+        {
+            for (int i=0; i< aziende.Count; i++)
+            {
+                listaSerializzazioneAzienda.Add(new AziendaJson
+                {
+                    Id = aziende[i].getId(),
+                    NomeAzienda = aziende[i].getNomeAzienda(),
+                    PercorsoLogo = aziende[i].getPercorsoLogo(),
+                    NomeDirettore = aziende[i].getNomeDirettore(),
+                    CognomeDirettore = aziende[i].getCognomeDirettore(),
+                    Via = aziende[i].getSedeVia(),
+                    Civico = aziende[i].getSedeCivico(),
+                    Paese = aziende[i].getSedePaese(),
+                    Cap = aziende[i].getSedeCAP()
+                });
+            }
+
+            string destinazione = Path.Combine(AppContext.BaseDirectory, "database", "aziende.json");
+            string json = JsonSerializer.Serialize(listaSerializzazioneAzienda, opzioniJson);
+            File.WriteAllText(destinazione, json);
+
+            listaSerializzazioneAzienda.Clear();
+        }
+
+        private void deserializzaAziende()  // LETTURA DATI PRECEDENTI SESSIONI (costruttore json)
+        {
+            string percorsoFile = Path.Combine(AppContext.BaseDirectory, "database", "aziende.json");
+            if (File.Exists(percorsoFile))
+            {
+                string json = File.ReadAllText(percorsoFile);
+                List<AziendaJson> listaAziendeJson = JsonSerializer.Deserialize<List<AziendaJson>>(json);
+                foreach (var aziendaJson in listaAziendeJson)
+                {
+                    Azienda azienda = new Azienda(
+                        aziendaJson.Id,
+                        aziendaJson.NomeAzienda,
+                        aziendaJson.PercorsoLogo,
+                        aziendaJson.NomeDirettore,
+                        aziendaJson.CognomeDirettore,
+                        aziendaJson.Via,
+                        aziendaJson.Civico,
+                        aziendaJson.Paese,
+                        aziendaJson.Cap
+                    );
+                    aziende.Add(azienda);
+                    aggiornaComboBoxAziende(aziendaJson.Id, aziendaJson.NomeAzienda);
+                }
+            }
+        }
+
+        private void aggiornaComboBoxAziende(int id, string nome)
+        {
+            aziendaAssociataClienteComboBox.Items.Add(id + ". " + nome);
+        }
+
+        // FUNZIONI PER CLIENTI
+        private void creaCliente()  // VALIDAZIONE DATI
         {
             if (string.IsNullOrWhiteSpace(percorsoImmagineSelezionata) || !File.Exists(percorsoImmagineSelezionata))
             {
@@ -236,7 +188,7 @@ namespace BusinessManager
                 }
 
                 // RICERCA AZIENDA ASSOCIATA IN LISTA AZIENDE
-                for (int i=0; i<aziende.Count; i++)
+                for (int i = 0; i < aziende.Count; i++)
                 {
                     if (aziende[i].getId() == idAziendaAssociata)
                     {
@@ -254,8 +206,10 @@ namespace BusinessManager
                 dragAndDropFirmaLabel.Text = "Trascina qui\nla firma digitale";
                 nomeClienteTextBox.Text = "";
                 cognomeClienteTextBox.Text = "";
+                aziendaAssociataClienteComboBox.SelectedIndex = -1;
 
                 aggiornaListaClienti();
+                aggiornaComboBoxClienti(Cliente.getNextId() - 1, nomeCliente, cognomeCliente, azienda.getNomeAzienda());
                 MessageBox.Show("Cliente creato con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -264,6 +218,203 @@ namespace BusinessManager
             }
         }
 
+        private void aggiornaListaClienti() // AGGIUNTA A "clienti.json"
+        {
+            for (int i = 0; i < clienti.Count; i++)
+            {
+                listaSerializzazioneCliente.Add(new ClienteJson
+                {
+                    Id = clienti[i].getId(),
+                    IdAzienda = clienti[i].getIdAzienda(),
+                    Nome = clienti[i].getNome(),
+                    Cognome = clienti[i].getCognome(),
+                    PercorsoFirma = clienti[i].getPercorsoFirma()
+                });
+            }
+
+            string destinazione = Path.Combine(AppContext.BaseDirectory, "database", "clienti.json");
+            string json = JsonSerializer.Serialize(listaSerializzazioneCliente, opzioniJson);
+            File.WriteAllText(destinazione, json);
+
+            listaSerializzazioneCliente.Clear();
+        }
+
+        private void deserializzaClienti()  // LETTURA DATI PRECEDENTI SESSIONI (costruttore json)
+        {
+            string percorsoFile = Path.Combine(AppContext.BaseDirectory, "database", "clienti.json");
+            if (File.Exists(percorsoFile))
+            {
+                string json = File.ReadAllText(percorsoFile);
+                List<ClienteJson> listaClientiJson = JsonSerializer.Deserialize<List<ClienteJson>>(json);
+                foreach (var clienteJson in listaClientiJson)
+                {
+                    Cliente cliente = new Cliente(
+                        clienteJson.Id,
+                        clienteJson.Nome,
+                        clienteJson.Cognome,
+                        clienteJson.PercorsoFirma,
+                        clienteJson.IdAzienda
+                    );
+                    clienti.Add(cliente);
+
+                    // AGGIUNTA CLIENTE ALLA LISTA DELL'AZIENDA ASSOCIATA
+                    for (int i = 0; i < aziende.Count; i++)
+                    {
+                        if (aziende[i].getId() == clienteJson.IdAzienda)
+                        {
+                            aziende[i].getClienti().Add(cliente);
+                            break;
+                        }
+                    }
+
+                    // RICERCA NOME AZIENDA ASSOCIATA AL CLIENTE
+                    int idAzienda = clienteJson.IdAzienda;
+                    string nomeAzienda = "";
+                    for (int i=0; i<aziende.Count; i++)
+                    {
+                        if (aziende[i].getId() == idAzienda)
+                        {
+                            nomeAzienda = aziende[i].getNomeAzienda();
+                            break;
+                        }
+                    }
+                    aggiornaComboBoxClienti(clienteJson.Id, clienteJson.Nome, clienteJson.Cognome, nomeAzienda);
+                }
+            }
+        }
+
+        private void aggiornaComboBoxClienti(int id, string nome, string cognome, string azienda)
+        {
+            clienteAssociatoPreventivoComboBox.Items.Add(id + ". " + nome + " " + cognome + " (" + azienda + ")");
+        }
+
+        // FUNZIONI PER PREVENTIVI
+        private void creaPreventivo()  // VALIDAZIONE DATI
+        {
+            // CREAZIONE PREVENTIVO (CON CONTROLLO ECCEZIONI)
+            try
+            {
+                // ASSEGNAZIONE CAMPI TESTUALI A VARIABILI LOCALI
+                decimal prezzo = decimal.Parse(prezzoPreventivoTextBox.Value.ToString());
+                string descrizione = descrizionePreventivoTextBox.Text;
+                string clienteAssociato = "";
+                int idClienteAssociato = -1;
+                Cliente cliente = null;
+                int idAziendaAssociata = -1;
+                Azienda azienda = null;
+
+                // VALIDAZIONE CLIENTE ASSOCIATO ED ESTRAZIONE RELATIVO ID
+                if (clienteAssociatoPreventivoComboBox.SelectedItem == null)
+                {
+                    throw new Exception("Selezionare un cliente associato al preventivo");
+                }
+                else
+                {
+                    clienteAssociato = clienteAssociatoPreventivoComboBox.SelectedItem.ToString()!;
+                    for (int i = 0; i < clienteAssociato.Length; i++)
+                    {
+                        if (clienteAssociato[i] == '.')
+                        {
+                            idClienteAssociato = int.Parse(clienteAssociato.Substring(0, i));   // "12. Nome Cognome" --> Ricavo "12"
+                            break;
+                        }
+                    }
+                }
+
+                // RICERCA CLIENTE ASSOCIATO IN LISTA CLIENTI
+                for (int i=0; i<clienti.Count; i++)
+                {
+                    if (clienti[i].getId() == idClienteAssociato)
+                    {
+                        cliente = clienti[i];
+                        break;
+                    }
+                }
+
+                // RICERCA AZIENDA ASSOCIATA AL CLIENTE
+                idAziendaAssociata = cliente.getIdAzienda();
+                for (int i=0; i<aziende.Count; i++)
+                {
+                    if (aziende[i].getId() == idAziendaAssociata)
+                    {
+                        azienda = aziende[i];
+                        break;
+                    }
+                }
+
+                // INSERIMENTO PREVENTIVO IN LISTA PREVENTIVI E IN LISTA AZIENDA ASSOCIATA
+                Preventivo nuovo = new Preventivo(idClienteAssociato, prezzo, descrizione, idAziendaAssociata);
+                preventivi.Add(nuovo);
+                azienda.getPreventivi().Add(nuovo);
+
+                // RESET CAMPI TESTUALI
+                prezzoPreventivoTextBox.Value = 0;
+                descrizionePreventivoTextBox.Text = "";
+                clienteAssociatoPreventivoComboBox.SelectedIndex = -1;
+
+                aggiornaListaPreventivi();
+                MessageBox.Show("Preventivo creato con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ERRORE: " + ex.Message, "Errore di creazione", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void aggiornaListaPreventivi() // AGGIUNTA A "preventivi.json"
+        {
+            for (int i = 0; i < preventivi.Count; i++)
+            {
+                listaSerializzazionePreventivo.Add(new PreventivoJson
+                {
+                    Id = preventivi[i].getId(),
+                    IdCliente = preventivi[i].getIdCliente(),
+                    Prezzo = preventivi[i].getPrezzo(),
+                    Descrizione = preventivi[i].getDescrizione(),
+                    Stato = preventivi[i].getStato(),
+                    IdAzienda = preventivi[i].getIdAzienda()
+                });
+            }
+            string destinazione = Path.Combine(AppContext.BaseDirectory, "database", "preventivi.json");
+            string json = JsonSerializer.Serialize(listaSerializzazionePreventivo, opzioniJson);
+            File.WriteAllText(destinazione, json);
+
+            listaSerializzazionePreventivo.Clear();
+        }
+
+        private void deserializzaPreventivi()   // LETTURA DATI PRECEDENTI SESSIONI (costruttore json)
+        {
+            string percorsoFile = Path.Combine(AppContext.BaseDirectory, "database", "preventivi.json");
+            if (File.Exists(percorsoFile))
+            {
+                string json = File.ReadAllText(percorsoFile);
+                List<PreventivoJson> listaPreventiviJson = JsonSerializer.Deserialize<List<PreventivoJson>>(json);
+                foreach (var preventivoJson in listaPreventiviJson)
+                {
+                    Preventivo preventivo = new Preventivo(
+                        preventivoJson.Id,
+                        preventivoJson.IdCliente,
+                        preventivoJson.Prezzo,
+                        preventivoJson.Descrizione,
+                        preventivoJson.Stato,
+                        preventivoJson.IdAzienda
+                    );
+                    preventivi.Add(preventivo);
+
+                    // AGGIUNTA PREVENTIVO ALLA LISTA DELL'AZIENDA ASSOCIATA
+                    for (int i = 0; i < aziende.Count; i++)
+                    {
+                        if (aziende[i].getId() == preventivoJson.IdAzienda)
+                        {
+                            aziende[i].getPreventivi().Add(preventivo);
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+        // FUNZIONI DI INTERFACCIA
         private void confermaCreazioneButton_Click(object sender, EventArgs e)  // RICHIAMA FUNZIONI CREAZIONE ELEMENTI
         {
             if (creaAziendaPanel.Visible == true)
@@ -276,7 +427,7 @@ namespace BusinessManager
             }
             else if (creaPreventivoPanel.Visible == true)
             {
-                //creaPreventivo();
+                creaPreventivo();
             }
         }
 
