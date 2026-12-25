@@ -9,7 +9,6 @@ namespace BusinessManager
         {
             InitializeComponent();
             dettaglioLogoPictureBox.Image = Properties.Resources.alt_image;
-            firmaPictureBox.Image = Properties.Resources.alt_sign_image;
 
             // DESERIALIZZAZIONE JSON E AGGIUNTA DATI NELLE LISTE E NEI FLP (Flow Layout Panel)
             deserializzaAziende();
@@ -35,6 +34,8 @@ namespace BusinessManager
         private string percorsoCartellaLogo = Path.Combine("database", "logo");    // PERCORSO CARTELLA LOGO (percorso di base + "logo")
         private string percorsoImmagineSelezionata = string.Empty;  // PERCORSO IMMAGINE LOGO (nel "bin")
         private Azienda? aziendaSelezionata = null; // AZIENDA SELEZIONATA NEL FLP
+        private Cliente? clienteSelezionato = null; // CLIENTE SELEZIONATO NEL FLP
+
 
 
         // FUNZIONI PER AZIENDE
@@ -192,9 +193,14 @@ namespace BusinessManager
                 dettaglioLogoPictureBox.Image = null;
                 dettaglioLogoPictureBox.Image = Properties.Resources.alt_image;
                 aziendaSelezionata = null;
+
+                // ALTRI FLP DA SISTEMARE
+                clientiFlowLayoutPanel.Controls.Clear();
+                firmaPictureBox.Image = null;
             }
             else
             {
+                aggiornaFLPClienti(azienda.getId());
                 mostraDettagliAzienda(azienda);
             }
         }
@@ -291,6 +297,12 @@ namespace BusinessManager
 
                 aggiornaListaClienti();
                 aggiornaComboBoxClienti(Cliente.getNextId() - 1, nomeCliente, cognomeCliente, azienda.getNomeAzienda());
+                
+                if (aziendaSelezionata != null && aziendaSelezionata.getId() == idAziendaAssociata) // AGGIORNO FLP CLIENTI SOLO SE L'AZIENDA ASSOCIATA AL CLIENTE È QUELLA SELEZIONATA
+                {
+                    aggiornaFLPClienti(idAziendaAssociata);
+                }
+
                 MessageBox.Show("Cliente creato con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -367,6 +379,60 @@ namespace BusinessManager
         private void aggiornaComboBoxClienti(int id, string nome, string cognome, string azienda)
         {
             clienteAssociatoPreventivoComboBox.Items.Add(id + ". " + nome + " " + cognome + " (" + azienda + ")");
+        }
+
+        private void aggiornaFLPClienti(int idAzienda)
+        {
+            clientiFlowLayoutPanel.Controls.Clear();    // RIMUOVO I BUTTON PRESENTI NEL FLP
+            for (int i = 0; i < clienti.Count(); i++)
+            {
+                if (clienti[i].getIdAzienda() == idAzienda)
+                    aggiungiFLPCliente(i);
+            }
+        }
+
+        private void aggiungiFLPCliente(int i)
+        {
+            Button riga = new Button
+            {
+                Text = clienti[i].getId() + ". " + clienti[i].getNome() + " " + clienti[i].getCognome(),
+                Tag = clienti[i],
+                Height = 30,
+                Width = clientiFlowLayoutPanel.ClientSize.Width - 25,   // Lascio spazio per la barra di scorrimento verticale
+                TextAlign = ContentAlignment.MiddleLeft,
+                Margin = new Padding(0, 0, 0, 5),    // Spazio di 5 tra un button e l'altro
+                Font = new Font("Yu Gothic UI", 10, FontStyle.Regular),
+                ForeColor = Color.White
+            };
+
+            riga.Click += rigaCliente_Click;
+            clientiFlowLayoutPanel.Controls.Add(riga);
+        }
+
+        private void rigaCliente_Click(object? sender, EventArgs e)
+        {
+            if (sender is not Button btn || btn.Tag is not Cliente cliente)
+            {
+                return;
+            }
+            else if (clienteSelezionato == cliente)
+            {
+                firmaPictureBox.Image = null;
+            }
+            else
+            {
+                string percorsoFirma = Path.Combine(Application.StartupPath, cliente.getPercorsoFirma());
+                if (File.Exists(percorsoFirma))
+                {
+                    firmaPictureBox.ImageLocation = percorsoFirma;
+                }
+                else
+                {
+                    MessageBox.Show("ERRORE: Firma non trovata", "Errore di caricamento", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+
+                clienteSelezionato = cliente;
+            }
         }
 
         // FUNZIONI PER PREVENTIVI
