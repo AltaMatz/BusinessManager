@@ -68,7 +68,8 @@ namespace BusinessManager
                 string paese = paeseTextBox.Text;
                 string cap = capTextBox.Text;
 
-                aziende.Add(new Azienda(nomeAzienda, destinazioneLogo, nomeDirettore, cognomeDirettore, via, civico, paese, cap));
+                Azienda nuovo = new Azienda(nomeAzienda, destinazioneLogo, nomeDirettore, cognomeDirettore, via, civico, paese, cap);
+                aziende.Add(nuovo);
 
                 // RESET CAMPPI TESTUALI
                 percorsoImmagineSelezionata = string.Empty;
@@ -82,8 +83,8 @@ namespace BusinessManager
                 capTextBox.Text = "";
 
                 aggiornaListaAziende();
-                aggiornaComboBoxAziende(Azienda.getNextId() - 1, nomeAzienda);
-                aggiungiFLPAzienda(aziende.Count() - 1);
+                aggiornaComboBoxAziende(nuovo.getId(), nomeAzienda);
+                aggiungiFLPAzienda(nuovo.getId() - 1);
                 MessageBox.Show("Azienda creata con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -196,11 +197,15 @@ namespace BusinessManager
 
                 // ALTRI FLP DA SISTEMARE
                 clientiFlowLayoutPanel.Controls.Clear();
+                preventiviFlowLayoutPanel.Controls.Clear();
                 firmaPictureBox.Image = null;
+                clienteSelezionato = null;
             }
             else
             {
+                firmaPictureBox.Image = null;
                 aggiornaFLPClienti(azienda.getId());
+                aggiornaFLPPreventivi(azienda.getId());
                 mostraDettagliAzienda(azienda);
             }
         }
@@ -227,6 +232,8 @@ namespace BusinessManager
 
             aziendaSelezionata = azienda;
         }
+
+
 
         // FUNZIONI PER CLIENTI
         private void creaCliente()  // VALIDAZIONE DATI
@@ -298,9 +305,9 @@ namespace BusinessManager
                 aggiornaListaClienti();
                 aggiornaComboBoxClienti(Cliente.getNextId() - 1, nomeCliente, cognomeCliente, azienda.getNomeAzienda());
                 
-                if (aziendaSelezionata != null && aziendaSelezionata.getId() == idAziendaAssociata) // AGGIORNO FLP CLIENTI SOLO SE L'AZIENDA ASSOCIATA AL CLIENTE È QUELLA SELEZIONATA
+                if (aziendaSelezionata != null && aziendaSelezionata.getId() == idAziendaAssociata) // AGGIUNGO CLIENTE SOLO SE L'AZIENDA ASSOCIATA AL CLIENTE È QUELLA SELEZIONATA
                 {
-                    aggiornaFLPClienti(idAziendaAssociata);
+                    aggiungiFLPCliente(nuovo.getId() - 1);
                 }
 
                 MessageBox.Show("Cliente creato con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -418,6 +425,8 @@ namespace BusinessManager
             else if (clienteSelezionato == cliente)
             {
                 firmaPictureBox.Image = null;
+                clienteSelezionato = null;
+                aggiornaFLPPreventivi(cliente.getIdAzienda());
             }
             else
             {
@@ -432,8 +441,11 @@ namespace BusinessManager
                 }
 
                 clienteSelezionato = cliente;
+                aggiornaFLPPreventivi(cliente.getIdAzienda());
             }
         }
+
+
 
         // FUNZIONI PER PREVENTIVI
         private void creaPreventivo()  // VALIDAZIONE DATI
@@ -500,6 +512,12 @@ namespace BusinessManager
                 clienteAssociatoPreventivoComboBox.SelectedIndex = -1;
 
                 aggiornaListaPreventivi();
+
+                if (aziendaSelezionata != null && clienteSelezionato != null && aziendaSelezionata.getId() == idAziendaAssociata && clienteSelezionato.getId() == idClienteAssociato) // AGGIUNGO PREVENTIVO SOLO SE L'AZIENDA E IL CLIENTE ASSOCIATI AL PREVENTIVO SONO QUELLI SELEZIONATI
+                {
+                    aggiungiFLPPreventivo(nuovo.getId() - 1);
+                }
+
                 MessageBox.Show("Preventivo creato con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -560,6 +578,105 @@ namespace BusinessManager
                 }
             }
         }
+
+        private void aggiornaFLPPreventivi(int idAzienda)
+        {
+            preventiviFlowLayoutPanel.Controls.Clear();    // RIMUOVO I BUTTON PRESENTI NEL FLP
+
+            if (clienteSelezionato == null) // SOLO AZIENDA SELEZIONATA
+            {
+                for (int i = 0; i < preventivi.Count(); i++)
+                {
+                    if (preventivi[i].getIdAzienda() == idAzienda)
+                        aggiungiFLPPreventivo(i);
+                }
+            }
+            else                            // AZIENDA E CLIENTE SELEZIONATI
+            {
+                int idCliente = clienteSelezionato.getId();
+                for (int i = 0; i < preventivi.Count(); i++)
+                {
+                    if (preventivi[i].getIdAzienda() == idAzienda && preventivi[i].getIdCliente() == idCliente)
+                        aggiungiFLPPreventivo(i);
+                }
+            }
+        }
+
+        private void aggiungiFLPPreventivo(int i)
+        {
+            Button riga = new Button
+            {
+                Text = "Preventivo n." +preventivi[i].getId() + " - €" + preventivi[i].getPrezzo(),
+                Tag = preventivi[i],
+                Height = 30,
+                Width = preventiviFlowLayoutPanel.ClientSize.Width - 25,   // Lascio spazio per la barra di scorrimento verticale
+                TextAlign = ContentAlignment.MiddleLeft,
+                Margin = new Padding(0, 0, 0, 5),    // Spazio di 5 tra un button e l'altro
+                Font = new Font("Yu Gothic UI", 10, FontStyle.Regular),
+                ForeColor = Color.White
+            };
+
+            riga.Click += rigaPreventivi_Click;
+            preventiviFlowLayoutPanel.Controls.Add(riga);
+        }
+
+        private void rigaPreventivi_Click(object? sender, EventArgs e)
+        {
+            if (sender is not Button btn || btn.Tag is not Preventivo preventivo)
+            {
+                return;
+            }
+            else
+            {
+                int idPreventivo = preventivo.getId();
+                int idCliente = preventivo.getIdCliente();
+                string cliente = "";
+                decimal prezzo = preventivo.getPrezzo();
+                string descrizione = preventivo.getDescrizione();
+                int codiceStato = preventivo.getStato();
+                string stato = "";
+                int idAzienda = preventivo.getIdAzienda();
+                string azienda = "";
+
+                for (int i=0; i < clienti.Count; i++)       // SALVO NOME E COGNOME DEL CLIENTE
+                {
+                    if (clienti[i].getId() == idCliente)
+                    {
+                        cliente = clienti[i].getNome() + " " + clienti[i].getCognome();
+                        break;
+                    }
+                }
+
+                for (int i = 0; i < aziende.Count; i++)     // SALVO NOME AZIENDA
+                {
+                    if (aziende[i].getId() == idAzienda)
+                    {
+                        azienda = aziende[i].getNomeAzienda();
+                        break;
+                    }
+                }
+
+                if (codiceStato == 0)                       // DECIFRO CODICE STATO DI APPROVAZIONE
+                    stato = "In attesa";
+                else if (codiceStato == 1)
+                    stato = "Accettato";
+                else if (codiceStato == 2)
+                    stato = "Rifiutato";
+
+                MessageBox.Show
+                    ("ID Preventivo: " + idPreventivo +
+                    "\nAzienda: " + azienda +
+                    "\nCliente: " + cliente +
+                    "\nPrezzo: €" + prezzo +
+                    "\nDescrizione: " + descrizione +
+                    "\n\nStato: " + stato,
+                    "Dettagli Preventivo",                  // Intestazione
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+            }
+        }
+
+
 
         // FUNZIONI DI INTERFACCIA
         private void confermaCreazioneButton_Click(object sender, EventArgs e)  // RICHIAMA FUNZIONI CREAZIONE ELEMENTI

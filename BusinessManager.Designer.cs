@@ -869,7 +869,7 @@
             // firmaPictureBox
             // 
             firmaPictureBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            firmaPictureBox.BackColor = Color.WhiteSmoke;
+            firmaPictureBox.BackColor = Color.White;
             firmaPictureBox.BorderStyle = BorderStyle.FixedSingle;
             firmaPictureBox.InitialImage = null;
             firmaPictureBox.Location = new Point(1378, 502);
