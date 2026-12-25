@@ -8,10 +8,11 @@ namespace BusinessManager
         public BusinessManager()
         {
             InitializeComponent();
-            // DESERIALIZZAZIONE JSON E AGGIUNTA DATI NELLE LISTE
+            // DESERIALIZZAZIONE JSON E AGGIUNTA DATI NELLE LISTE E NEI FLP (Flow Layout Panel)
             deserializzaAziende();
             deserializzaClienti();
             deserializzaPreventivi();
+            aggiornaFLPAziende();
         }
 
         // LISTE DATI (AZIENDE, CLIENTI, PREVENTIVI)
@@ -30,6 +31,7 @@ namespace BusinessManager
         private string percorsoCartellaFirma = Path.Combine("database", "firma");    // PERCORSO CARTELLA FIRMA (percorso di base + "firma")
         private string percorsoCartellaLogo = Path.Combine("database", "logo");    // PERCORSO CARTELLA LOGO (percorso di base + "logo")
         private string percorsoImmagineSelezionata = string.Empty;  // PERCORSO IMMAGINE LOGO (nel "bin")
+        //private int aziendeCaricate = 0;
 
 
         // FUNZIONI PER AZIENDE
@@ -77,6 +79,7 @@ namespace BusinessManager
 
                 aggiornaListaAziende();
                 aggiornaComboBoxAziende(Azienda.getNextId() - 1, nomeAzienda);
+                aggiungiFLPAzienda(aziende.Count() - 1);
                 MessageBox.Show("Azienda creata con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -139,6 +142,61 @@ namespace BusinessManager
         private void aggiornaComboBoxAziende(int id, string nome)
         {
             aziendaAssociataClienteComboBox.Items.Add(id + ". " + nome);
+        }
+
+        private void aggiornaFLPAziende ()
+        {
+            for (int i = 0; i < aziende.Count(); i++)
+            {
+                aggiungiFLPAzienda(i);
+            }
+        }
+
+        private void aggiungiFLPAzienda (int i)
+        {
+            Button riga = new Button
+            {
+                Text = aziende[i].getId() + ". " + aziende[i].getNomeAzienda(),
+                Tag = aziende[i],
+                Height = 30,
+                Width = aziendeFlowLayoutPanel.ClientSize.Width - 25,   // Lascio spazio per la barra di scorrimento verticale
+                TextAlign = ContentAlignment.MiddleLeft,
+                Margin = new Padding(0, 0, 0, 5),    // Spazio di 5 tra un button e l'altro
+                Font = new Font("Yu Gothic UI", 10, FontStyle.Regular),
+                ForeColor = Color.White
+            };
+
+            riga.Click += rigaAzienda_Click;
+            aziendeFlowLayoutPanel.Controls.Add(riga);
+        }
+
+        private void rigaAzienda_Click(object? sender, EventArgs e)
+        {
+            if (sender is not Button btn || btn.Tag is not Azienda azienda)
+                return;
+            else
+                mostraDettagliAzienda(azienda);
+        }
+
+        private void mostraDettagliAzienda(Azienda azienda)
+        {
+            dettaglioAziendaTextBox.Text = azienda.getNomeAzienda();
+            dettaglioNDirettoreTextBox.Text = azienda.getNomeDirettore();
+            dettaglioCDirettoreTextBox.Text = azienda.getCognomeDirettore();
+            dettaglioViaTextBox.Text = azienda.getSedeVia();
+            dettaglioCivicoTextBox.Text = azienda.getSedeCivico();
+            dettaglioPaeseTextBox.Text = azienda.getSedePaese();
+            dettaglioCapTextBox.Text = azienda.getSedeCAP();
+
+            string percorsoLogo = Path.Combine(Application.StartupPath, azienda.getPercorsoLogo());
+            if (File.Exists(percorsoLogo))
+            {
+                dettaglioLogoPictureBox.ImageLocation = percorsoLogo;
+            }
+            else
+            {
+                MessageBox.Show("ERRORE: Logo non trovato", "Errore di caricamento", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         // FUNZIONI PER CLIENTI

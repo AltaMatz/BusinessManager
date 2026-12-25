@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BusinessManager));
             titleLabel = new Label();
             creaAziendaLabel = new Label();
             nomeAziendaTextBox = new TextBox();
@@ -67,10 +68,33 @@
             prezzoPreventivoTextBox = new NumericUpDown();
             creaPreventivoLabel = new Label();
             prezzoPreventivoLabel = new Label();
+            aziendeFlowLayoutPanel = new FlowLayoutPanel();
+            clientiFlowLayoutPanel = new FlowLayoutPanel();
+            preventiviFlowLayoutPanel = new FlowLayoutPanel();
+            elencoAziendeLabel = new Label();
+            elencoClientiLabel = new Label();
+            dettagliAziendaLabel = new Label();
+            elencoPreventiviLabel = new Label();
+            dettagliAziendaPanel = new Panel();
+            dettaglioCapTextBox = new TextBox();
+            dettaglioCapLabel = new Label();
+            dettaglioPaeseTextBox = new TextBox();
+            dettaglioPaeseLabel = new Label();
+            dettaglioCivicoTextBox = new TextBox();
+            dettaglioCivicoLabel = new Label();
+            dettaglioViaTextBox = new TextBox();
+            dettaglioViaLabel = new Label();
+            dettaglioCDirettoreTextBox = new TextBox();
+            dettaglioNDirettoreTextBox = new TextBox();
+            dettaglioAziendaTextBox = new TextBox();
+            dettaglioDirettoreLabel = new Label();
+            dettaglioLogoPictureBox = new PictureBox();
             creaAziendaPanel.SuspendLayout();
             creaClientePanel.SuspendLayout();
             creaPreventivoPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)prezzoPreventivoTextBox).BeginInit();
+            dettagliAziendaPanel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dettaglioLogoPictureBox).BeginInit();
             SuspendLayout();
             // 
             // titleLabel
@@ -571,6 +595,252 @@
             prezzoPreventivoLabel.TabIndex = 7;
             prezzoPreventivoLabel.Text = "Prezzo";
             // 
+            // aziendeFlowLayoutPanel
+            // 
+            aziendeFlowLayoutPanel.AutoScroll = true;
+            aziendeFlowLayoutPanel.BorderStyle = BorderStyle.FixedSingle;
+            aziendeFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
+            aziendeFlowLayoutPanel.Location = new Point(872, 172);
+            aziendeFlowLayoutPanel.Margin = new Padding(3, 10, 3, 3);
+            aziendeFlowLayoutPanel.Name = "aziendeFlowLayoutPanel";
+            aziendeFlowLayoutPanel.Padding = new Padding(10);
+            aziendeFlowLayoutPanel.Size = new Size(500, 450);
+            aziendeFlowLayoutPanel.TabIndex = 26;
+            aziendeFlowLayoutPanel.WrapContents = false;
+            // 
+            // clientiFlowLayoutPanel
+            // 
+            clientiFlowLayoutPanel.AutoScroll = true;
+            clientiFlowLayoutPanel.BorderStyle = BorderStyle.FixedSingle;
+            clientiFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
+            clientiFlowLayoutPanel.Location = new Point(1378, 172);
+            clientiFlowLayoutPanel.Margin = new Padding(3, 10, 3, 3);
+            clientiFlowLayoutPanel.Name = "clientiFlowLayoutPanel";
+            clientiFlowLayoutPanel.Padding = new Padding(10);
+            clientiFlowLayoutPanel.Size = new Size(500, 350);
+            clientiFlowLayoutPanel.TabIndex = 27;
+            clientiFlowLayoutPanel.WrapContents = false;
+            // 
+            // preventiviFlowLayoutPanel
+            // 
+            preventiviFlowLayoutPanel.AutoScroll = true;
+            preventiviFlowLayoutPanel.BorderStyle = BorderStyle.FixedSingle;
+            preventiviFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
+            preventiviFlowLayoutPanel.Location = new Point(1378, 578);
+            preventiviFlowLayoutPanel.Margin = new Padding(3, 10, 3, 3);
+            preventiviFlowLayoutPanel.Name = "preventiviFlowLayoutPanel";
+            preventiviFlowLayoutPanel.Padding = new Padding(10);
+            preventiviFlowLayoutPanel.Size = new Size(500, 428);
+            preventiviFlowLayoutPanel.TabIndex = 28;
+            preventiviFlowLayoutPanel.WrapContents = false;
+            // 
+            // elencoAziendeLabel
+            // 
+            elencoAziendeLabel.AutoSize = true;
+            elencoAziendeLabel.Font = new Font("Stencil", 18F);
+            elencoAziendeLabel.ForeColor = Color.White;
+            elencoAziendeLabel.Location = new Point(872, 127);
+            elencoAziendeLabel.Name = "elencoAziendeLabel";
+            elencoAziendeLabel.Size = new Size(254, 35);
+            elencoAziendeLabel.TabIndex = 30;
+            elencoAziendeLabel.Text = "Elenco Aziende";
+            // 
+            // elencoClientiLabel
+            // 
+            elencoClientiLabel.AutoSize = true;
+            elencoClientiLabel.Font = new Font("Stencil", 18F);
+            elencoClientiLabel.ForeColor = Color.White;
+            elencoClientiLabel.Location = new Point(1378, 127);
+            elencoClientiLabel.Name = "elencoClientiLabel";
+            elencoClientiLabel.Size = new Size(246, 35);
+            elencoClientiLabel.TabIndex = 31;
+            elencoClientiLabel.Text = "Elenco Clienti";
+            // 
+            // dettagliAziendaLabel
+            // 
+            dettagliAziendaLabel.AutoSize = true;
+            dettagliAziendaLabel.Font = new Font("Stencil", 18F);
+            dettagliAziendaLabel.ForeColor = Color.White;
+            dettagliAziendaLabel.Location = new Point(872, 633);
+            dettagliAziendaLabel.Name = "dettagliAziendaLabel";
+            dettagliAziendaLabel.Size = new Size(285, 35);
+            dettagliAziendaLabel.TabIndex = 32;
+            dettagliAziendaLabel.Text = "Dettagli Azienda";
+            // 
+            // elencoPreventiviLabel
+            // 
+            elencoPreventiviLabel.AutoSize = true;
+            elencoPreventiviLabel.Font = new Font("Stencil", 18F);
+            elencoPreventiviLabel.ForeColor = Color.White;
+            elencoPreventiviLabel.Location = new Point(1378, 533);
+            elencoPreventiviLabel.Name = "elencoPreventiviLabel";
+            elencoPreventiviLabel.Size = new Size(306, 35);
+            elencoPreventiviLabel.TabIndex = 33;
+            elencoPreventiviLabel.Text = "Elenco Preventivi";
+            // 
+            // dettagliAziendaPanel
+            // 
+            dettagliAziendaPanel.BorderStyle = BorderStyle.FixedSingle;
+            dettagliAziendaPanel.Controls.Add(dettaglioCapTextBox);
+            dettagliAziendaPanel.Controls.Add(dettaglioCapLabel);
+            dettagliAziendaPanel.Controls.Add(dettaglioPaeseTextBox);
+            dettagliAziendaPanel.Controls.Add(dettaglioPaeseLabel);
+            dettagliAziendaPanel.Controls.Add(dettaglioCivicoTextBox);
+            dettagliAziendaPanel.Controls.Add(dettaglioCivicoLabel);
+            dettagliAziendaPanel.Controls.Add(dettaglioViaTextBox);
+            dettagliAziendaPanel.Controls.Add(dettaglioViaLabel);
+            dettagliAziendaPanel.Controls.Add(dettaglioCDirettoreTextBox);
+            dettagliAziendaPanel.Controls.Add(dettaglioNDirettoreTextBox);
+            dettagliAziendaPanel.Controls.Add(dettaglioAziendaTextBox);
+            dettagliAziendaPanel.Controls.Add(dettaglioDirettoreLabel);
+            dettagliAziendaPanel.Controls.Add(dettaglioLogoPictureBox);
+            dettagliAziendaPanel.Location = new Point(872, 678);
+            dettagliAziendaPanel.Margin = new Padding(3, 10, 3, 3);
+            dettagliAziendaPanel.Name = "dettagliAziendaPanel";
+            dettagliAziendaPanel.Padding = new Padding(10);
+            dettagliAziendaPanel.Size = new Size(500, 328);
+            dettagliAziendaPanel.TabIndex = 34;
+            // 
+            // dettaglioCapTextBox
+            // 
+            dettaglioCapTextBox.Font = new Font("Yu Gothic UI", 10F);
+            dettaglioCapTextBox.Location = new Point(388, 280);
+            dettaglioCapTextBox.Margin = new Padding(10);
+            dettaglioCapTextBox.Name = "dettaglioCapTextBox";
+            dettaglioCapTextBox.ReadOnly = true;
+            dettaglioCapTextBox.Size = new Size(99, 30);
+            dettaglioCapTextBox.TabIndex = 47;
+            // 
+            // dettaglioCapLabel
+            // 
+            dettaglioCapLabel.AutoSize = true;
+            dettaglioCapLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dettaglioCapLabel.ForeColor = Color.Lime;
+            dettaglioCapLabel.Location = new Point(388, 251);
+            dettaglioCapLabel.Margin = new Padding(10);
+            dettaglioCapLabel.Name = "dettaglioCapLabel";
+            dettaglioCapLabel.Size = new Size(49, 28);
+            dettaglioCapLabel.TabIndex = 46;
+            dettaglioCapLabel.Text = "CAP";
+            // 
+            // dettaglioPaeseTextBox
+            // 
+            dettaglioPaeseTextBox.Font = new Font("Yu Gothic UI", 10F);
+            dettaglioPaeseTextBox.Location = new Point(13, 280);
+            dettaglioPaeseTextBox.Margin = new Padding(10);
+            dettaglioPaeseTextBox.Name = "dettaglioPaeseTextBox";
+            dettaglioPaeseTextBox.ReadOnly = true;
+            dettaglioPaeseTextBox.Size = new Size(355, 30);
+            dettaglioPaeseTextBox.TabIndex = 45;
+            // 
+            // dettaglioPaeseLabel
+            // 
+            dettaglioPaeseLabel.AutoSize = true;
+            dettaglioPaeseLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dettaglioPaeseLabel.ForeColor = Color.Lime;
+            dettaglioPaeseLabel.Location = new Point(13, 251);
+            dettaglioPaeseLabel.Margin = new Padding(10);
+            dettaglioPaeseLabel.Name = "dettaglioPaeseLabel";
+            dettaglioPaeseLabel.Size = new Size(65, 28);
+            dettaglioPaeseLabel.TabIndex = 44;
+            dettaglioPaeseLabel.Text = "Paese";
+            // 
+            // dettaglioCivicoTextBox
+            // 
+            dettaglioCivicoTextBox.Font = new Font("Yu Gothic UI", 10F);
+            dettaglioCivicoTextBox.Location = new Point(388, 211);
+            dettaglioCivicoTextBox.Margin = new Padding(10);
+            dettaglioCivicoTextBox.Name = "dettaglioCivicoTextBox";
+            dettaglioCivicoTextBox.ReadOnly = true;
+            dettaglioCivicoTextBox.Size = new Size(99, 30);
+            dettaglioCivicoTextBox.TabIndex = 43;
+            // 
+            // dettaglioCivicoLabel
+            // 
+            dettaglioCivicoLabel.AutoSize = true;
+            dettaglioCivicoLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dettaglioCivicoLabel.ForeColor = Color.Lime;
+            dettaglioCivicoLabel.Location = new Point(388, 182);
+            dettaglioCivicoLabel.Margin = new Padding(10);
+            dettaglioCivicoLabel.Name = "dettaglioCivicoLabel";
+            dettaglioCivicoLabel.Size = new Size(32, 28);
+            dettaglioCivicoLabel.TabIndex = 42;
+            dettaglioCivicoLabel.Text = "N.";
+            // 
+            // dettaglioViaTextBox
+            // 
+            dettaglioViaTextBox.Font = new Font("Yu Gothic UI", 10F);
+            dettaglioViaTextBox.Location = new Point(13, 211);
+            dettaglioViaTextBox.Margin = new Padding(10);
+            dettaglioViaTextBox.Name = "dettaglioViaTextBox";
+            dettaglioViaTextBox.ReadOnly = true;
+            dettaglioViaTextBox.Size = new Size(355, 30);
+            dettaglioViaTextBox.TabIndex = 41;
+            // 
+            // dettaglioViaLabel
+            // 
+            dettaglioViaLabel.AutoSize = true;
+            dettaglioViaLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dettaglioViaLabel.ForeColor = Color.Lime;
+            dettaglioViaLabel.Location = new Point(13, 182);
+            dettaglioViaLabel.Margin = new Padding(10);
+            dettaglioViaLabel.Name = "dettaglioViaLabel";
+            dettaglioViaLabel.Size = new Size(40, 28);
+            dettaglioViaLabel.TabIndex = 40;
+            dettaglioViaLabel.Text = "Via";
+            // 
+            // dettaglioCDirettoreTextBox
+            // 
+            dettaglioCDirettoreTextBox.Font = new Font("Yu Gothic UI", 10F);
+            dettaglioCDirettoreTextBox.Location = new Point(176, 133);
+            dettaglioCDirettoreTextBox.Margin = new Padding(10);
+            dettaglioCDirettoreTextBox.Name = "dettaglioCDirettoreTextBox";
+            dettaglioCDirettoreTextBox.ReadOnly = true;
+            dettaglioCDirettoreTextBox.Size = new Size(311, 30);
+            dettaglioCDirettoreTextBox.TabIndex = 39;
+            // 
+            // dettaglioNDirettoreTextBox
+            // 
+            dettaglioNDirettoreTextBox.Font = new Font("Yu Gothic UI", 10F);
+            dettaglioNDirettoreTextBox.Location = new Point(176, 101);
+            dettaglioNDirettoreTextBox.Margin = new Padding(10);
+            dettaglioNDirettoreTextBox.Name = "dettaglioNDirettoreTextBox";
+            dettaglioNDirettoreTextBox.ReadOnly = true;
+            dettaglioNDirettoreTextBox.Size = new Size(311, 30);
+            dettaglioNDirettoreTextBox.TabIndex = 38;
+            // 
+            // dettaglioAziendaTextBox
+            // 
+            dettaglioAziendaTextBox.Font = new Font("Yu Gothic UI", 14F);
+            dettaglioAziendaTextBox.Location = new Point(176, 13);
+            dettaglioAziendaTextBox.Margin = new Padding(10);
+            dettaglioAziendaTextBox.Name = "dettaglioAziendaTextBox";
+            dettaglioAziendaTextBox.ReadOnly = true;
+            dettaglioAziendaTextBox.Size = new Size(311, 39);
+            dettaglioAziendaTextBox.TabIndex = 37;
+            // 
+            // dettaglioDirettoreLabel
+            // 
+            dettaglioDirettoreLabel.AutoSize = true;
+            dettaglioDirettoreLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dettaglioDirettoreLabel.ForeColor = Color.Lime;
+            dettaglioDirettoreLabel.Location = new Point(176, 72);
+            dettaglioDirettoreLabel.Margin = new Padding(10);
+            dettaglioDirettoreLabel.Name = "dettaglioDirettoreLabel";
+            dettaglioDirettoreLabel.Size = new Size(113, 28);
+            dettaglioDirettoreLabel.TabIndex = 36;
+            dettaglioDirettoreLabel.Text = "DIRETTORE";
+            // 
+            // dettaglioLogoPictureBox
+            // 
+            dettaglioLogoPictureBox.InitialImage = (Image)resources.GetObject("dettaglioLogoPictureBox.InitialImage");
+            dettaglioLogoPictureBox.Location = new Point(13, 13);
+            dettaglioLogoPictureBox.Name = "dettaglioLogoPictureBox";
+            dettaglioLogoPictureBox.Size = new Size(150, 150);
+            dettaglioLogoPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            dettaglioLogoPictureBox.TabIndex = 35;
+            dettaglioLogoPictureBox.TabStop = false;
+            // 
             // BusinessManager
             // 
             AllowDrop = true;
@@ -578,6 +848,14 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(1902, 1033);
+            Controls.Add(dettagliAziendaPanel);
+            Controls.Add(elencoPreventiviLabel);
+            Controls.Add(dettagliAziendaLabel);
+            Controls.Add(elencoClientiLabel);
+            Controls.Add(elencoAziendeLabel);
+            Controls.Add(preventiviFlowLayoutPanel);
+            Controls.Add(clientiFlowLayoutPanel);
+            Controls.Add(aziendeFlowLayoutPanel);
             Controls.Add(titleLabel);
             Controls.Add(confermaCreazioneButton);
             Controls.Add(creaPreventivoButton);
@@ -595,6 +873,9 @@
             creaPreventivoPanel.ResumeLayout(false);
             creaPreventivoPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)prezzoPreventivoTextBox).EndInit();
+            dettagliAziendaPanel.ResumeLayout(false);
+            dettagliAziendaPanel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dettaglioLogoPictureBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -640,5 +921,26 @@
         private TextBox descrizionePreventivoTextBox;
         private Label descrizionePreventivoLabel;
         private ComboBox clienteAssociatoPreventivoComboBox;
+        private FlowLayoutPanel aziendeFlowLayoutPanel;
+        private FlowLayoutPanel clientiFlowLayoutPanel;
+        private FlowLayoutPanel preventiviFlowLayoutPanel;
+        private Label elencoAziendeLabel;
+        private Label elencoClientiLabel;
+        private Label dettagliAziendaLabel;
+        private Label elencoPreventiviLabel;
+        private Panel dettagliAziendaPanel;
+        private PictureBox dettaglioLogoPictureBox;
+        private TextBox dettaglioNDirettoreTextBox;
+        private TextBox dettaglioAziendaTextBox;
+        private Label dettaglioDirettoreLabel;
+        private TextBox dettaglioCDirettoreTextBox;
+        private TextBox dettaglioViaTextBox;
+        private Label dettaglioViaLabel;
+        private TextBox dettaglioCivicoTextBox;
+        private Label dettaglioCivicoLabel;
+        private TextBox dettaglioPaeseTextBox;
+        private Label dettaglioPaeseLabel;
+        private TextBox dettaglioCapTextBox;
+        private Label dettaglioCapLabel;
     }
 }
