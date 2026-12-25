@@ -10,10 +10,12 @@ namespace BusinessManager
             InitializeComponent();
             dettaglioLogoPictureBox.Image = Properties.Resources.alt_image;
 
-            // DESERIALIZZAZIONE JSON E AGGIUNTA DATI NELLE LISTE E NEI FLP (Flow Layout Panel)
+            // DESERIALIZZAZIONE JSON E AGGIUNTA DATI NELLE LISTE
             deserializzaAziende();
             deserializzaClienti();
             deserializzaPreventivi();
+
+            // AGGIORNAMENTO FLP AZIENDE
             aggiornaFLPAziende();
         }
 
@@ -33,8 +35,8 @@ namespace BusinessManager
         private string percorsoCartellaFirma = Path.Combine("database", "firma");    // PERCORSO CARTELLA FIRMA (percorso di base + "firma")
         private string percorsoCartellaLogo = Path.Combine("database", "logo");    // PERCORSO CARTELLA LOGO (percorso di base + "logo")
         private string percorsoImmagineSelezionata = string.Empty;  // PERCORSO IMMAGINE LOGO (nel "bin")
-        private Azienda? aziendaSelezionata = null; // AZIENDA SELEZIONATA NEL FLP
-        private Cliente? clienteSelezionato = null; // CLIENTE SELEZIONATO NEL FLP
+        public Azienda? aziendaSelezionata = null; // AZIENDA SELEZIONATA NEL FLP
+        public Cliente? clienteSelezionato = null; // CLIENTE SELEZIONATO NEL FLP
 
 
 
@@ -208,6 +210,8 @@ namespace BusinessManager
                 aggiornaFLPPreventivi(azienda.getId());
                 mostraDettagliAzienda(azienda);
             }
+
+            evidenziaRigaSelezionata(aziendeFlowLayoutPanel, aziendaSelezionata);
         }
 
         private void mostraDettagliAzienda(Azienda azienda)
@@ -443,6 +447,8 @@ namespace BusinessManager
                 clienteSelezionato = cliente;
                 aggiornaFLPPreventivi(cliente.getIdAzienda());
             }
+
+            evidenziaRigaSelezionata(clientiFlowLayoutPanel, clienteSelezionato);
         }
 
 
@@ -513,7 +519,7 @@ namespace BusinessManager
 
                 aggiornaListaPreventivi();
 
-                if (aziendaSelezionata != null && clienteSelezionato != null && aziendaSelezionata.getId() == idAziendaAssociata && clienteSelezionato.getId() == idClienteAssociato) // AGGIUNGO PREVENTIVO SOLO SE L'AZIENDA E IL CLIENTE ASSOCIATI AL PREVENTIVO SONO QUELLI SELEZIONATI
+                if (aziendaSelezionata != null && aziendaSelezionata.getId() == idAziendaAssociata && (clienteSelezionato == null || clienteSelezionato.getId() == idClienteAssociato)) // AGGIUNGO PREVENTIVO SOLO SE L'AZIENDA E IL CLIENTE ASSOCIATI AL PREVENTIVO SONO QUELLI SELEZIONATI
                 {
                     aggiungiFLPPreventivo(nuovo.getId() - 1);
                 }
@@ -679,6 +685,19 @@ namespace BusinessManager
 
 
         // FUNZIONI DI INTERFACCIA
+        private void evidenziaRigaSelezionata(FlowLayoutPanel pannello, object? rigaSelezionato)  // TESTO VERDE LIME PER RIGA SELEZIONATA, BIANCO PER ALTRE
+        {
+            foreach (Button riga in pannello.Controls.OfType<Button>())
+            {
+                if (riga.Tag == null)
+                    riga.ForeColor = Color.White;
+                else if (riga.Tag == rigaSelezionato)
+                    riga.ForeColor = Color.Lime;
+                else
+                    riga.ForeColor = Color.White;
+            }
+        }
+
         private void confermaCreazioneButton_Click(object sender, EventArgs e)  // RICHIAMA FUNZIONI CREAZIONE ELEMENTI
         {
             if (creaAziendaPanel.Visible == true)
