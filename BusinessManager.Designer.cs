@@ -89,12 +89,17 @@
             dettaglioAziendaTextBox = new TextBox();
             dettaglioDirettoreLabel = new Label();
             dettaglioLogoPictureBox = new PictureBox();
+            firmaLabel = new Label();
+            firmaPictureBox = new PictureBox();
+            separatoreDestroPanel = new Panel();
+            separatoreSinistroPanel = new Panel();
             creaAziendaPanel.SuspendLayout();
             creaClientePanel.SuspendLayout();
             creaPreventivoPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)prezzoPreventivoTextBox).BeginInit();
             dettagliAziendaPanel.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dettaglioLogoPictureBox).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)firmaPictureBox).BeginInit();
             SuspendLayout();
             // 
             // titleLabel
@@ -331,7 +336,7 @@
             creaAziendaPanel.Controls.Add(dragAndDropLogoLabel);
             creaAziendaPanel.Location = new Point(24, 122);
             creaAziendaPanel.Name = "creaAziendaPanel";
-            creaAziendaPanel.Size = new Size(806, 884);
+            creaAziendaPanel.Size = new Size(806, 807);
             creaAziendaPanel.TabIndex = 20;
             // 
             // creaAziendaButton
@@ -388,7 +393,7 @@
             creaClientePanel.Controls.Add(dragAndDropFirmaLabel);
             creaClientePanel.Location = new Point(24, 122);
             creaClientePanel.Name = "creaClientePanel";
-            creaClientePanel.Size = new Size(806, 884);
+            creaClientePanel.Size = new Size(806, 807);
             creaClientePanel.TabIndex = 24;
             creaClientePanel.Visible = false;
             // 
@@ -503,7 +508,7 @@
             creaPreventivoPanel.Controls.Add(prezzoPreventivoLabel);
             creaPreventivoPanel.Location = new Point(24, 122);
             creaPreventivoPanel.Name = "creaPreventivoPanel";
-            creaPreventivoPanel.Size = new Size(806, 884);
+            creaPreventivoPanel.Size = new Size(806, 807);
             creaPreventivoPanel.TabIndex = 25;
             creaPreventivoPanel.Visible = false;
             // 
@@ -597,6 +602,7 @@
             // 
             // aziendeFlowLayoutPanel
             // 
+            aziendeFlowLayoutPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             aziendeFlowLayoutPanel.AutoScroll = true;
             aziendeFlowLayoutPanel.BorderStyle = BorderStyle.FixedSingle;
             aziendeFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
@@ -610,6 +616,7 @@
             // 
             // clientiFlowLayoutPanel
             // 
+            clientiFlowLayoutPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             clientiFlowLayoutPanel.AutoScroll = true;
             clientiFlowLayoutPanel.BorderStyle = BorderStyle.FixedSingle;
             clientiFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
@@ -617,25 +624,27 @@
             clientiFlowLayoutPanel.Margin = new Padding(3, 10, 3, 3);
             clientiFlowLayoutPanel.Name = "clientiFlowLayoutPanel";
             clientiFlowLayoutPanel.Padding = new Padding(10);
-            clientiFlowLayoutPanel.Size = new Size(500, 350);
+            clientiFlowLayoutPanel.Size = new Size(500, 278);
             clientiFlowLayoutPanel.TabIndex = 27;
             clientiFlowLayoutPanel.WrapContents = false;
             // 
             // preventiviFlowLayoutPanel
             // 
+            preventiviFlowLayoutPanel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             preventiviFlowLayoutPanel.AutoScroll = true;
             preventiviFlowLayoutPanel.BorderStyle = BorderStyle.FixedSingle;
             preventiviFlowLayoutPanel.FlowDirection = FlowDirection.TopDown;
-            preventiviFlowLayoutPanel.Location = new Point(1378, 578);
+            preventiviFlowLayoutPanel.Location = new Point(1378, 678);
             preventiviFlowLayoutPanel.Margin = new Padding(3, 10, 3, 3);
             preventiviFlowLayoutPanel.Name = "preventiviFlowLayoutPanel";
             preventiviFlowLayoutPanel.Padding = new Padding(10);
-            preventiviFlowLayoutPanel.Size = new Size(500, 428);
+            preventiviFlowLayoutPanel.Size = new Size(500, 328);
             preventiviFlowLayoutPanel.TabIndex = 28;
             preventiviFlowLayoutPanel.WrapContents = false;
             // 
             // elencoAziendeLabel
             // 
+            elencoAziendeLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             elencoAziendeLabel.AutoSize = true;
             elencoAziendeLabel.Font = new Font("Stencil", 18F);
             elencoAziendeLabel.ForeColor = Color.White;
@@ -647,6 +656,7 @@
             // 
             // elencoClientiLabel
             // 
+            elencoClientiLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             elencoClientiLabel.AutoSize = true;
             elencoClientiLabel.Font = new Font("Stencil", 18F);
             elencoClientiLabel.ForeColor = Color.White;
@@ -658,6 +668,7 @@
             // 
             // dettagliAziendaLabel
             // 
+            dettagliAziendaLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             dettagliAziendaLabel.AutoSize = true;
             dettagliAziendaLabel.Font = new Font("Stencil", 18F);
             dettagliAziendaLabel.ForeColor = Color.White;
@@ -669,10 +680,11 @@
             // 
             // elencoPreventiviLabel
             // 
+            elencoPreventiviLabel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             elencoPreventiviLabel.AutoSize = true;
             elencoPreventiviLabel.Font = new Font("Stencil", 18F);
             elencoPreventiviLabel.ForeColor = Color.White;
-            elencoPreventiviLabel.Location = new Point(1378, 533);
+            elencoPreventiviLabel.Location = new Point(1378, 633);
             elencoPreventiviLabel.Name = "elencoPreventiviLabel";
             elencoPreventiviLabel.Size = new Size(306, 35);
             elencoPreventiviLabel.TabIndex = 33;
@@ -680,6 +692,7 @@
             // 
             // dettagliAziendaPanel
             // 
+            dettagliAziendaPanel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             dettagliAziendaPanel.BorderStyle = BorderStyle.FixedSingle;
             dettagliAziendaPanel.Controls.Add(dettaglioCapTextBox);
             dettagliAziendaPanel.Controls.Add(dettaglioCapLabel);
@@ -841,6 +854,49 @@
             dettaglioLogoPictureBox.TabIndex = 35;
             dettaglioLogoPictureBox.TabStop = false;
             // 
+            // firmaLabel
+            // 
+            firmaLabel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            firmaLabel.AutoSize = true;
+            firmaLabel.Font = new Font("Stencil", 18F);
+            firmaLabel.ForeColor = Color.White;
+            firmaLabel.Location = new Point(1378, 457);
+            firmaLabel.Name = "firmaLabel";
+            firmaLabel.Size = new Size(235, 35);
+            firmaLabel.TabIndex = 35;
+            firmaLabel.Text = "Firma Cliente";
+            // 
+            // firmaPictureBox
+            // 
+            firmaPictureBox.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            firmaPictureBox.BackColor = Color.WhiteSmoke;
+            firmaPictureBox.BorderStyle = BorderStyle.FixedSingle;
+            firmaPictureBox.InitialImage = null;
+            firmaPictureBox.Location = new Point(1378, 502);
+            firmaPictureBox.Margin = new Padding(3, 10, 3, 3);
+            firmaPictureBox.Name = "firmaPictureBox";
+            firmaPictureBox.Size = new Size(500, 120);
+            firmaPictureBox.SizeMode = PictureBoxSizeMode.Zoom;
+            firmaPictureBox.TabIndex = 48;
+            firmaPictureBox.TabStop = false;
+            // 
+            // separatoreDestroPanel
+            // 
+            separatoreDestroPanel.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            separatoreDestroPanel.Location = new Point(872, -9);
+            separatoreDestroPanel.Name = "separatoreDestroPanel";
+            separatoreDestroPanel.Size = new Size(1029, 631);
+            separatoreDestroPanel.TabIndex = 49;
+            // 
+            // separatoreSinistroPanel
+            // 
+            separatoreSinistroPanel.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+            separatoreSinistroPanel.Location = new Point(24, 925);
+            separatoreSinistroPanel.Margin = new Padding(3, 0, 3, 3);
+            separatoreSinistroPanel.Name = "separatoreSinistroPanel";
+            separatoreSinistroPanel.Size = new Size(806, 105);
+            separatoreSinistroPanel.TabIndex = 50;
+            // 
             // BusinessManager
             // 
             AllowDrop = true;
@@ -848,22 +904,26 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
             ClientSize = new Size(1902, 1033);
+            Controls.Add(titleLabel);
+            Controls.Add(creaAziendaButton);
+            Controls.Add(creaClienteButton);
+            Controls.Add(creaPreventivoButton);
+            Controls.Add(confermaCreazioneButton);
+            Controls.Add(separatoreSinistroPanel);
+            Controls.Add(creaAziendaPanel);
+            Controls.Add(creaClientePanel);
+            Controls.Add(creaPreventivoPanel);
+            Controls.Add(firmaLabel);
+            Controls.Add(firmaPictureBox);
+            Controls.Add(elencoAziendeLabel);
+            Controls.Add(aziendeFlowLayoutPanel);
+            Controls.Add(elencoClientiLabel);
+            Controls.Add(clientiFlowLayoutPanel);
+            Controls.Add(separatoreDestroPanel);
+            Controls.Add(dettagliAziendaLabel);
             Controls.Add(dettagliAziendaPanel);
             Controls.Add(elencoPreventiviLabel);
-            Controls.Add(dettagliAziendaLabel);
-            Controls.Add(elencoClientiLabel);
-            Controls.Add(elencoAziendeLabel);
             Controls.Add(preventiviFlowLayoutPanel);
-            Controls.Add(clientiFlowLayoutPanel);
-            Controls.Add(aziendeFlowLayoutPanel);
-            Controls.Add(titleLabel);
-            Controls.Add(confermaCreazioneButton);
-            Controls.Add(creaPreventivoButton);
-            Controls.Add(creaClienteButton);
-            Controls.Add(creaAziendaButton);
-            Controls.Add(creaPreventivoPanel);
-            Controls.Add(creaClientePanel);
-            Controls.Add(creaAziendaPanel);
             Name = "BusinessManager";
             Text = "BM - Business Manager";
             creaAziendaPanel.ResumeLayout(false);
@@ -876,6 +936,7 @@
             dettagliAziendaPanel.ResumeLayout(false);
             dettagliAziendaPanel.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dettaglioLogoPictureBox).EndInit();
+            ((System.ComponentModel.ISupportInitialize)firmaPictureBox).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -942,5 +1003,9 @@
         private Label dettaglioPaeseLabel;
         private TextBox dettaglioCapTextBox;
         private Label dettaglioCapLabel;
+        private Label firmaLabel;
+        private PictureBox firmaPictureBox;
+        private Panel separatoreDestroPanel;
+        private Panel separatoreSinistroPanel;
     }
 }

@@ -73,6 +73,16 @@ namespace BusinessManager.Properties {
         /// <summary>
         ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap alt_sign_image {
+            get {
+                object obj = ResourceManager.GetObject("alt_sign_image", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap error_image {
             get {
                 object obj = ResourceManager.GetObject("error_image", resourceCulture);

@@ -8,6 +8,9 @@ namespace BusinessManager
         public BusinessManager()
         {
             InitializeComponent();
+            dettaglioLogoPictureBox.Image = Properties.Resources.alt_image;
+            firmaPictureBox.Image = Properties.Resources.alt_sign_image;
+
             // DESERIALIZZAZIONE JSON E AGGIUNTA DATI NELLE LISTE E NEI FLP (Flow Layout Panel)
             deserializzaAziende();
             deserializzaClienti();
@@ -31,7 +34,7 @@ namespace BusinessManager
         private string percorsoCartellaFirma = Path.Combine("database", "firma");    // PERCORSO CARTELLA FIRMA (percorso di base + "firma")
         private string percorsoCartellaLogo = Path.Combine("database", "logo");    // PERCORSO CARTELLA LOGO (percorso di base + "logo")
         private string percorsoImmagineSelezionata = string.Empty;  // PERCORSO IMMAGINE LOGO (nel "bin")
-        //private int aziendeCaricate = 0;
+        private Azienda? aziendaSelezionata = null; // AZIENDA SELEZIONATA NEL FLP
 
 
         // FUNZIONI PER AZIENDE
@@ -90,7 +93,7 @@ namespace BusinessManager
 
         private void aggiornaListaAziende() // AGGIUNTA A "aziende.json"
         {
-            for (int i=0; i< aziende.Count; i++)
+            for (int i = 0; i < aziende.Count; i++)
             {
                 listaSerializzazioneAzienda.Add(new AziendaJson
                 {
@@ -144,7 +147,7 @@ namespace BusinessManager
             aziendaAssociataClienteComboBox.Items.Add(id + ". " + nome);
         }
 
-        private void aggiornaFLPAziende ()
+        private void aggiornaFLPAziende()
         {
             for (int i = 0; i < aziende.Count(); i++)
             {
@@ -152,7 +155,7 @@ namespace BusinessManager
             }
         }
 
-        private void aggiungiFLPAzienda (int i)
+        private void aggiungiFLPAzienda(int i)
         {
             Button riga = new Button
             {
@@ -173,9 +176,27 @@ namespace BusinessManager
         private void rigaAzienda_Click(object? sender, EventArgs e)
         {
             if (sender is not Button btn || btn.Tag is not Azienda azienda)
+            {
                 return;
+            }
+            else if (aziendaSelezionata == azienda)
+            {
+                dettaglioAziendaTextBox.Text = string.Empty;
+                dettaglioNDirettoreTextBox.Text = string.Empty;
+                dettaglioCDirettoreTextBox.Text = string.Empty;
+                dettaglioViaTextBox.Text = string.Empty;
+                dettaglioCivicoTextBox.Text = string.Empty;
+                dettaglioPaeseTextBox.Text = string.Empty;
+                dettaglioCapTextBox.Text = string.Empty;
+                dettaglioLogoPictureBox.ImageLocation = null;
+                dettaglioLogoPictureBox.Image = null;
+                dettaglioLogoPictureBox.Image = Properties.Resources.alt_image;
+                aziendaSelezionata = null;
+            }
             else
+            {
                 mostraDettagliAzienda(azienda);
+            }
         }
 
         private void mostraDettagliAzienda(Azienda azienda)
@@ -197,6 +218,8 @@ namespace BusinessManager
             {
                 MessageBox.Show("ERRORE: Logo non trovato", "Errore di caricamento", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+
+            aziendaSelezionata = azienda;
         }
 
         // FUNZIONI PER CLIENTI
@@ -328,7 +351,7 @@ namespace BusinessManager
                     // RICERCA NOME AZIENDA ASSOCIATA AL CLIENTE
                     int idAzienda = clienteJson.IdAzienda;
                     string nomeAzienda = "";
-                    for (int i=0; i<aziende.Count; i++)
+                    for (int i = 0; i < aziende.Count; i++)
                     {
                         if (aziende[i].getId() == idAzienda)
                         {
@@ -380,7 +403,7 @@ namespace BusinessManager
                 }
 
                 // RICERCA CLIENTE ASSOCIATO IN LISTA CLIENTI
-                for (int i=0; i<clienti.Count; i++)
+                for (int i = 0; i < clienti.Count; i++)
                 {
                     if (clienti[i].getId() == idClienteAssociato)
                     {
@@ -391,7 +414,7 @@ namespace BusinessManager
 
                 // RICERCA AZIENDA ASSOCIATA AL CLIENTE
                 idAziendaAssociata = cliente.getIdAzienda();
-                for (int i=0; i<aziende.Count; i++)
+                for (int i = 0; i < aziende.Count; i++)
                 {
                     if (aziende[i].getId() == idAziendaAssociata)
                     {
