@@ -24,9 +24,9 @@ namespace BusinessManager
         }
 
         // LISTE DATI (AZIENDE, CLIENTI, PREVENTIVI)
-        List<Azienda> aziende = new List<Azienda>();
-        List<Cliente> clienti = new List<Cliente>();
-        List<Preventivo> preventivi = new List<Preventivo>();
+        private List<Azienda> aziende = new List<Azienda>();
+        private List<Cliente> clienti = new List<Cliente>();
+        private List<Preventivo> preventivi = new List<Preventivo>();
 
         // LISTE PER SERIALIZZAZIONE DATI IN .JSON
         List<AziendaJson> listaSerializzazioneAzienda = new List<AziendaJson>();
@@ -35,14 +35,12 @@ namespace BusinessManager
 
         // VARIABILI GLOBALI
         JsonSerializerOptions opzioniJson = new JsonSerializerOptions { WriteIndented = true, PropertyNameCaseInsensitive = true }; // FORMATTAZIONE LEGGIBILE NEI JSON
-        private readonly string[] estensioniValide = { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".tiff" }; // ESTENSIONI VALIDE PER LOGO
+        public readonly string[] estensioniValide = { ".jpg", ".jpeg", ".png", ".bmp", ".gif", ".webp", ".tiff" }; // ESTENSIONI VALIDE PER LOGO
         private string percorsoCartellaFirma = Path.Combine("database", "firma");    // PERCORSO CARTELLA FIRMA (percorso di base + "firma")
         private string percorsoCartellaLogo = Path.Combine("database", "logo");    // PERCORSO CARTELLA LOGO (percorso di base + "logo")
         private string percorsoImmagineSelezionata = string.Empty;  // PERCORSO IMMAGINE LOGO (nel "bin")
-        private Azienda? aziendaSelezionata = null; // AZIENDA SELEZIONATA NEL FLP
-        private Cliente? clienteSelezionato = null; // CLIENTE SELEZIONATO NEL FLP
-        private Preventivo? preventivoSelezionato = null; // PREVENTIVO SELEZIONATO NEL FLP
-
+        public Azienda? aziendaSelezionata = null; // AZIENDA SELEZIONATA NEL FLP
+        public Cliente? clienteSelezionato = null; // CLIENTE SELEZIONATO NEL FLP
 
 
         // FUNZIONI PER AZIENDE
@@ -217,7 +215,9 @@ namespace BusinessManager
             }
             else
             {
+                clienteSelezionato = null;
                 firmaPictureBox.Image = null;
+
                 aggiornaFLPClienti(azienda.getId());
                 aggiornaFLPPreventivi(azienda.getId());
                 mostraDettagliAzienda(azienda);
@@ -577,7 +577,7 @@ namespace BusinessManager
             }
         }
 
-        private void aggiornaListaPreventivi() // AGGIUNTA A "preventivi.json"
+        internal void aggiornaListaPreventivi() // AGGIUNTA A "preventivi.json"
         {
             for (int i = 0; i < preventivi.Count; i++)
             {
@@ -667,11 +667,23 @@ namespace BusinessManager
                 ForeColor = Color.White
             };
 
-            riga.Click += rigaPreventivi_Click;
+            riga.MouseDown += rigaPreventivi_MouseDown;
             preventiviFlowLayoutPanel.Controls.Add(riga);
         }
 
-        private void rigaPreventivi_Click(object? sender, EventArgs e)
+        private void rigaPreventivi_MouseDown(object? sender, MouseEventArgs e)  // CLICK SINISTRO O DESTRO
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                rigaPreventivi_LeftClick(sender, e);
+            }
+            else if (e.Button == MouseButtons.Right)
+            {
+                rigaPreventivi_RightClick(sender, e);
+            }
+        }
+
+        private void rigaPreventivi_LeftClick(object? sender, EventArgs e)  // MOSTRA FINESTRA DI DIALOGO CON DETTAGLI
         {
             if (sender is not Button btn || btn.Tag is not Preventivo preventivo)
             {
@@ -680,14 +692,14 @@ namespace BusinessManager
             else
             {
                 int idPreventivo = preventivo.getId();
+                int idAzienda = preventivo.getIdAzienda();
                 int idCliente = preventivo.getIdCliente();
-                string cliente = "";
                 decimal prezzo = preventivo.getPrezzo();
                 string descrizione = preventivo.getDescrizione();
                 int codiceStato = preventivo.getStato();
-                string stato = "";
-                int idAzienda = preventivo.getIdAzienda();
                 string azienda = "";
+                string cliente = "";
+                string stato = "";
 
                 for (int i = 0; i < clienti.Count; i++)       // SALVO NOME E COGNOME DEL CLIENTE
                 {
@@ -714,8 +726,7 @@ namespace BusinessManager
                 else if (codiceStato == 2)
                     stato = "Rifiutato";
 
-                preventivoSelezionato = preventivo;
-                evidenziaRigaSelezionata(preventiviFlowLayoutPanel, preventivoSelezionato);
+                evidenziaRigaSelezionata(preventiviFlowLayoutPanel, preventivo);
 
                 MessageBox.Show
                     ("ID Preventivo: " + idPreventivo +
@@ -728,8 +739,25 @@ namespace BusinessManager
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
 
-                preventivoSelezionato = null;
-                evidenziaRigaSelezionata(preventiviFlowLayoutPanel, preventivoSelezionato);
+                evidenziaRigaSelezionata(preventiviFlowLayoutPanel, null);
+            }
+        }
+
+        private void rigaPreventivi_RightClick(object? sender, EventArgs e)    // MOSTRA FORM PER MODIFICARE O ELIMINARE PREVENTIVO
+        {
+            if (sender is not Button btn || btn.Tag is not Preventivo preventivo)
+            {
+                return;
+            }
+            else
+            {
+                evidenziaRigaSelezionata(preventiviFlowLayoutPanel, preventivo);
+                FormPreventivo form = new FormPreventivo(preventivo, clienti, aziende, preventivi);
+                form.ShowDialog();
+                evidenziaRigaSelezionata(preventiviFlowLayoutPanel, null);
+
+                aggiornaListaPreventivi();
+                aggiornaFLPPreventivi(preventivo.getIdAzienda());
             }
         }
 
