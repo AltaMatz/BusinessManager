@@ -76,6 +76,10 @@
             dettagliAziendaLabel = new Label();
             elencoPreventiviLabel = new Label();
             dettagliAziendaPanel = new Panel();
+            annullaModificheAziendaButton = new Button();
+            salvaModificheAziendaButton = new Button();
+            deleteAziendaButton = new Button();
+            editAziendaButton = new Button();
             dettaglioCapTextBox = new TextBox();
             dettaglioCapLabel = new Label();
             dettaglioPaeseTextBox = new TextBox();
@@ -609,7 +613,7 @@
             aziendeFlowLayoutPanel.Location = new Point(872, 172);
             aziendeFlowLayoutPanel.Margin = new Padding(3, 10, 3, 3);
             aziendeFlowLayoutPanel.Name = "aziendeFlowLayoutPanel";
-            aziendeFlowLayoutPanel.Padding = new Padding(10);
+            aziendeFlowLayoutPanel.Padding = new Padding(10, 10, 15, 20);
             aziendeFlowLayoutPanel.Size = new Size(500, 450);
             aziendeFlowLayoutPanel.TabIndex = 26;
             aziendeFlowLayoutPanel.WrapContents = false;
@@ -623,7 +627,7 @@
             clientiFlowLayoutPanel.Location = new Point(1378, 172);
             clientiFlowLayoutPanel.Margin = new Padding(3, 10, 3, 3);
             clientiFlowLayoutPanel.Name = "clientiFlowLayoutPanel";
-            clientiFlowLayoutPanel.Padding = new Padding(10);
+            clientiFlowLayoutPanel.Padding = new Padding(10, 10, 15, 20);
             clientiFlowLayoutPanel.Size = new Size(500, 278);
             clientiFlowLayoutPanel.TabIndex = 27;
             clientiFlowLayoutPanel.WrapContents = false;
@@ -637,7 +641,7 @@
             preventiviFlowLayoutPanel.Location = new Point(1378, 678);
             preventiviFlowLayoutPanel.Margin = new Padding(3, 10, 3, 3);
             preventiviFlowLayoutPanel.Name = "preventiviFlowLayoutPanel";
-            preventiviFlowLayoutPanel.Padding = new Padding(10);
+            preventiviFlowLayoutPanel.Padding = new Padding(10, 10, 15, 20);
             preventiviFlowLayoutPanel.Size = new Size(500, 328);
             preventiviFlowLayoutPanel.TabIndex = 28;
             preventiviFlowLayoutPanel.WrapContents = false;
@@ -694,6 +698,10 @@
             // 
             dettagliAziendaPanel.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             dettagliAziendaPanel.BorderStyle = BorderStyle.FixedSingle;
+            dettagliAziendaPanel.Controls.Add(annullaModificheAziendaButton);
+            dettagliAziendaPanel.Controls.Add(salvaModificheAziendaButton);
+            dettagliAziendaPanel.Controls.Add(deleteAziendaButton);
+            dettagliAziendaPanel.Controls.Add(editAziendaButton);
             dettagliAziendaPanel.Controls.Add(dettaglioCapTextBox);
             dettagliAziendaPanel.Controls.Add(dettaglioCapLabel);
             dettagliAziendaPanel.Controls.Add(dettaglioPaeseTextBox);
@@ -714,10 +722,65 @@
             dettagliAziendaPanel.Size = new Size(500, 328);
             dettagliAziendaPanel.TabIndex = 34;
             // 
+            // annullaModificheAziendaButton
+            // 
+            annullaModificheAziendaButton.BackColor = Color.Red;
+            annullaModificheAziendaButton.Cursor = Cursors.Hand;
+            annullaModificheAziendaButton.Font = new Font("Stencil", 10F);
+            annullaModificheAziendaButton.Location = new Point(254, 292);
+            annullaModificheAziendaButton.Margin = new Padding(3, 3, 45, 3);
+            annullaModificheAziendaButton.Name = "annullaModificheAziendaButton";
+            annullaModificheAziendaButton.Size = new Size(150, 35);
+            annullaModificheAziendaButton.TabIndex = 51;
+            annullaModificheAziendaButton.Text = "Annulla";
+            annullaModificheAziendaButton.UseVisualStyleBackColor = false;
+            annullaModificheAziendaButton.Visible = false;
+            annullaModificheAziendaButton.Click += annullaModificheAziendaButton_Click;
+            // 
+            // salvaModificheAziendaButton
+            // 
+            salvaModificheAziendaButton.BackColor = Color.Lime;
+            salvaModificheAziendaButton.Cursor = Cursors.Hand;
+            salvaModificheAziendaButton.Font = new Font("Stencil", 10F);
+            salvaModificheAziendaButton.Location = new Point(96, 292);
+            salvaModificheAziendaButton.Margin = new Padding(45, 3, 3, 3);
+            salvaModificheAziendaButton.Name = "salvaModificheAziendaButton";
+            salvaModificheAziendaButton.Size = new Size(150, 35);
+            salvaModificheAziendaButton.TabIndex = 50;
+            salvaModificheAziendaButton.Text = "CONFERMA";
+            salvaModificheAziendaButton.UseVisualStyleBackColor = false;
+            salvaModificheAziendaButton.Visible = false;
+            salvaModificheAziendaButton.Click += salvaModificheAziendaButton_Click;
+            // 
+            // deleteAziendaButton
+            // 
+            deleteAziendaButton.BackColor = Color.FromArgb(192, 0, 0);
+            deleteAziendaButton.Cursor = Cursors.Hand;
+            deleteAziendaButton.Enabled = false;
+            deleteAziendaButton.Font = new Font("Segoe UI", 10F);
+            deleteAziendaButton.Location = new Point(452, 292);
+            deleteAziendaButton.Name = "deleteAziendaButton";
+            deleteAziendaButton.Size = new Size(35, 35);
+            deleteAziendaButton.TabIndex = 49;
+            deleteAziendaButton.UseVisualStyleBackColor = false;
+            // 
+            // editAziendaButton
+            // 
+            editAziendaButton.BackColor = Color.FromArgb(0, 192, 0);
+            editAziendaButton.Cursor = Cursors.Hand;
+            editAziendaButton.Enabled = false;
+            editAziendaButton.Font = new Font("Segoe UI", 10F);
+            editAziendaButton.Location = new Point(13, 292);
+            editAziendaButton.Name = "editAziendaButton";
+            editAziendaButton.Size = new Size(35, 35);
+            editAziendaButton.TabIndex = 48;
+            editAziendaButton.UseVisualStyleBackColor = false;
+            editAziendaButton.Click += editAziendaButton_Click;
+            // 
             // dettaglioCapTextBox
             // 
             dettaglioCapTextBox.Font = new Font("Yu Gothic UI", 10F);
-            dettaglioCapTextBox.Location = new Point(388, 280);
+            dettaglioCapTextBox.Location = new Point(388, 255);
             dettaglioCapTextBox.Margin = new Padding(10);
             dettaglioCapTextBox.Name = "dettaglioCapTextBox";
             dettaglioCapTextBox.ReadOnly = true;
@@ -727,9 +790,10 @@
             // dettaglioCapLabel
             // 
             dettaglioCapLabel.AutoSize = true;
+            dettaglioCapLabel.BackColor = Color.Transparent;
             dettaglioCapLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dettaglioCapLabel.ForeColor = Color.Lime;
-            dettaglioCapLabel.Location = new Point(388, 251);
+            dettaglioCapLabel.Location = new Point(388, 226);
             dettaglioCapLabel.Margin = new Padding(10);
             dettaglioCapLabel.Name = "dettaglioCapLabel";
             dettaglioCapLabel.Size = new Size(49, 28);
@@ -739,7 +803,7 @@
             // dettaglioPaeseTextBox
             // 
             dettaglioPaeseTextBox.Font = new Font("Yu Gothic UI", 10F);
-            dettaglioPaeseTextBox.Location = new Point(13, 280);
+            dettaglioPaeseTextBox.Location = new Point(13, 255);
             dettaglioPaeseTextBox.Margin = new Padding(10);
             dettaglioPaeseTextBox.Name = "dettaglioPaeseTextBox";
             dettaglioPaeseTextBox.ReadOnly = true;
@@ -749,9 +813,10 @@
             // dettaglioPaeseLabel
             // 
             dettaglioPaeseLabel.AutoSize = true;
+            dettaglioPaeseLabel.BackColor = Color.Transparent;
             dettaglioPaeseLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dettaglioPaeseLabel.ForeColor = Color.Lime;
-            dettaglioPaeseLabel.Location = new Point(13, 251);
+            dettaglioPaeseLabel.Location = new Point(13, 226);
             dettaglioPaeseLabel.Margin = new Padding(10);
             dettaglioPaeseLabel.Name = "dettaglioPaeseLabel";
             dettaglioPaeseLabel.Size = new Size(65, 28);
@@ -761,7 +826,7 @@
             // dettaglioCivicoTextBox
             // 
             dettaglioCivicoTextBox.Font = new Font("Yu Gothic UI", 10F);
-            dettaglioCivicoTextBox.Location = new Point(388, 211);
+            dettaglioCivicoTextBox.Location = new Point(388, 194);
             dettaglioCivicoTextBox.Margin = new Padding(10);
             dettaglioCivicoTextBox.Name = "dettaglioCivicoTextBox";
             dettaglioCivicoTextBox.ReadOnly = true;
@@ -773,7 +838,7 @@
             dettaglioCivicoLabel.AutoSize = true;
             dettaglioCivicoLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dettaglioCivicoLabel.ForeColor = Color.Lime;
-            dettaglioCivicoLabel.Location = new Point(388, 182);
+            dettaglioCivicoLabel.Location = new Point(388, 165);
             dettaglioCivicoLabel.Margin = new Padding(10);
             dettaglioCivicoLabel.Name = "dettaglioCivicoLabel";
             dettaglioCivicoLabel.Size = new Size(32, 28);
@@ -783,7 +848,7 @@
             // dettaglioViaTextBox
             // 
             dettaglioViaTextBox.Font = new Font("Yu Gothic UI", 10F);
-            dettaglioViaTextBox.Location = new Point(13, 211);
+            dettaglioViaTextBox.Location = new Point(13, 194);
             dettaglioViaTextBox.Margin = new Padding(10);
             dettaglioViaTextBox.Name = "dettaglioViaTextBox";
             dettaglioViaTextBox.ReadOnly = true;
@@ -795,7 +860,7 @@
             dettaglioViaLabel.AutoSize = true;
             dettaglioViaLabel.Font = new Font("Yu Gothic UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dettaglioViaLabel.ForeColor = Color.Lime;
-            dettaglioViaLabel.Location = new Point(13, 182);
+            dettaglioViaLabel.Location = new Point(13, 165);
             dettaglioViaLabel.Margin = new Padding(10);
             dettaglioViaLabel.Name = "dettaglioViaLabel";
             dettaglioViaLabel.Size = new Size(40, 28);
@@ -1007,5 +1072,9 @@
         private PictureBox firmaPictureBox;
         private Panel separatoreDestroPanel;
         private Panel separatoreSinistroPanel;
+        private Button editAziendaButton;
+        private Button deleteAziendaButton;
+        private Button annullaModificheAziendaButton;
+        private Button salvaModificheAziendaButton;
     }
 }

@@ -50,11 +50,17 @@ namespace BusinessManager
             // ----------------------------------------------------------------------
             // CIVICO SEDE
             if (sedeCivico.Length > 0)
+            {
                 for (int i = 0; i < sedeCivico.Length; i++)
-                    if (sedeCivico[i] < '0' || sedeCivico[i] > '9')
+                {
+                    if (i == 0 && sedeCivico[i] == '0')
+                        throw new Exception("Il campo 'CIVICO SEDE' non può iniziare con 0");
+                    if (sedeCivico[i] < '1' || sedeCivico[i] > '9')
                         throw new Exception("Il campo 'CIVICO SEDE' può contenere solo cifre");
                     else
                         this.sedeCivico = sedeCivico;
+                }
+            }
             else
                 throw new Exception("Campo 'CIVICO' incompleto");
             // ----------------------------------------------------------------------
@@ -126,11 +132,18 @@ namespace BusinessManager
         }
         public void setSedeCivico(string nuovaSedeCivico)
         {
+            if (nuovaSedeCivico == null || nuovaSedeCivico.Length < 1)
+                throw new Exception("Il civico della sede non può essere vuoto");
+
             for (int i = 0; i < nuovaSedeCivico.Length; i++)
-                if (nuovaSedeCivico[i] < '1' || nuovaSedeCivico[i] > '9')
+            {
+                if (i == 0 && nuovaSedeCivico[i] == '0')
+                    throw new Exception("Il civico della sede non può iniziare con 0");
+                if (nuovaSedeCivico[i] < '0' || nuovaSedeCivico[i] > '9')
                     throw new Exception("Il civico della sede deve essere composto da soli numeri");
-            else
-                this.sedeCivico = nuovaSedeCivico;
+                else
+                    this.sedeCivico = nuovaSedeCivico;
+            }
         }
         public void setSedePaese(string nuovaSedePaese)
         {

@@ -17,6 +17,10 @@ namespace BusinessManager
 
             // AGGIORNAMENTO FLP AZIENDE
             aggiornaFLPAziende();
+
+            // SIMBOLI BOTTONI MODIFICA E CANCELLA AZIENDE
+            editAziendaButton.Text = "\u270E"; //Simbolo matitaù
+            deleteAziendaButton.Text = "\u2718"; //Simbolo cestino
         }
 
         // LISTE DATI (AZIENDE, CLIENTI, PREVENTIVI)
@@ -35,8 +39,9 @@ namespace BusinessManager
         private string percorsoCartellaFirma = Path.Combine("database", "firma");    // PERCORSO CARTELLA FIRMA (percorso di base + "firma")
         private string percorsoCartellaLogo = Path.Combine("database", "logo");    // PERCORSO CARTELLA LOGO (percorso di base + "logo")
         private string percorsoImmagineSelezionata = string.Empty;  // PERCORSO IMMAGINE LOGO (nel "bin")
-        public Azienda? aziendaSelezionata = null; // AZIENDA SELEZIONATA NEL FLP
-        public Cliente? clienteSelezionato = null; // CLIENTE SELEZIONATO NEL FLP
+        private Azienda? aziendaSelezionata = null; // AZIENDA SELEZIONATA NEL FLP
+        private Cliente? clienteSelezionato = null; // CLIENTE SELEZIONATO NEL FLP
+        private Preventivo? preventivoSelezionato = null; // PREVENTIVO SELEZIONATO NEL FLP
 
 
 
@@ -127,6 +132,8 @@ namespace BusinessManager
             {
                 string json = File.ReadAllText(percorsoFile);
                 List<AziendaJson> listaAziendeJson = JsonSerializer.Deserialize<List<AziendaJson>>(json);
+
+                aziendaAssociataClienteComboBox.Items.Clear();
                 foreach (var aziendaJson in listaAziendeJson)
                 {
                     Azienda azienda = new Azienda(
@@ -153,6 +160,7 @@ namespace BusinessManager
 
         private void aggiornaFLPAziende()
         {
+            aziendeFlowLayoutPanel.Controls.Clear();
             for (int i = 0; i < aziende.Count(); i++)
             {
                 aggiungiFLPAzienda(i);
@@ -197,6 +205,10 @@ namespace BusinessManager
                 dettaglioLogoPictureBox.Image = Properties.Resources.alt_image;
                 aziendaSelezionata = null;
 
+                // DISATTIVAZIONE BOTTONI MODIFICA E CANCELLA
+                editAziendaButton.Enabled = false;
+                deleteAziendaButton.Enabled = false;
+
                 // ALTRI FLP DA SISTEMARE
                 clientiFlowLayoutPanel.Controls.Clear();
                 preventiviFlowLayoutPanel.Controls.Clear();
@@ -209,6 +221,10 @@ namespace BusinessManager
                 aggiornaFLPClienti(azienda.getId());
                 aggiornaFLPPreventivi(azienda.getId());
                 mostraDettagliAzienda(azienda);
+
+                // ATTIVAZIONE BOTTONI MODIFICA E CANCELLA
+                editAziendaButton.Enabled = true;
+                deleteAziendaButton.Enabled = true;
             }
 
             evidenziaRigaSelezionata(aziendeFlowLayoutPanel, aziendaSelezionata);
@@ -235,6 +251,35 @@ namespace BusinessManager
             }
 
             aziendaSelezionata = azienda;
+        }
+
+        private void modificaAzienda(Azienda azienda)  // VALIDAZIONE DATI
+        {
+            // ASSEGNAZIONE CAMPI TESTUALI A VARIABILI LOCALI
+            string nomeAzienda = dettaglioAziendaTextBox.Text;
+            string nomeDirettore = dettaglioNDirettoreTextBox.Text;
+            string cognomeDirettore = dettaglioCDirettoreTextBox.Text;
+            string via = dettaglioViaTextBox.Text;
+            string civico = dettaglioCivicoTextBox.Text;
+            string paese = dettaglioPaeseTextBox.Text;
+            string cap = dettaglioCapTextBox.Text;
+            azienda.setNomeAzienda(nomeAzienda);
+            azienda.setNomeDirettore(nomeDirettore);
+            azienda.setCognomeDirettore(cognomeDirettore);
+            azienda.setSedeVia(via);
+            azienda.setSedeCivico(civico);
+            azienda.setSedePaese(paese);
+            azienda.setSedeCAP(cap);
+
+            aggiornaListaAziende();
+            aggiornaFLPAziende();
+            aziendaAssociataClienteComboBox.Items.Clear();
+            for (int i=0; i < aziende.Count; i++)
+            {
+                aggiornaComboBoxAziende(aziende[i].getId(), aziende[i].getNomeAzienda());
+            }
+
+            MessageBox.Show("Azienda modificata con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
 
@@ -308,7 +353,7 @@ namespace BusinessManager
 
                 aggiornaListaClienti();
                 aggiornaComboBoxClienti(Cliente.getNextId() - 1, nomeCliente, cognomeCliente, azienda.getNomeAzienda());
-                
+
                 if (aziendaSelezionata != null && aziendaSelezionata.getId() == idAziendaAssociata) // AGGIUNGO CLIENTE SOLO SE L'AZIENDA ASSOCIATA AL CLIENTE È QUELLA SELEZIONATA
                 {
                     aggiungiFLPCliente(nuovo.getId() - 1);
@@ -612,7 +657,7 @@ namespace BusinessManager
         {
             Button riga = new Button
             {
-                Text = "Preventivo n." +preventivi[i].getId() + " - €" + preventivi[i].getPrezzo(),
+                Text = "Preventivo n." + preventivi[i].getId() + " - €" + preventivi[i].getPrezzo(),
                 Tag = preventivi[i],
                 Height = 30,
                 Width = preventiviFlowLayoutPanel.ClientSize.Width - 25,   // Lascio spazio per la barra di scorrimento verticale
@@ -644,7 +689,7 @@ namespace BusinessManager
                 int idAzienda = preventivo.getIdAzienda();
                 string azienda = "";
 
-                for (int i=0; i < clienti.Count; i++)       // SALVO NOME E COGNOME DEL CLIENTE
+                for (int i = 0; i < clienti.Count; i++)       // SALVO NOME E COGNOME DEL CLIENTE
                 {
                     if (clienti[i].getId() == idCliente)
                     {
@@ -669,6 +714,9 @@ namespace BusinessManager
                 else if (codiceStato == 2)
                     stato = "Rifiutato";
 
+                preventivoSelezionato = preventivo;
+                evidenziaRigaSelezionata(preventiviFlowLayoutPanel, preventivoSelezionato);
+
                 MessageBox.Show
                     ("ID Preventivo: " + idPreventivo +
                     "\nAzienda: " + azienda +
@@ -679,6 +727,9 @@ namespace BusinessManager
                     "Dettagli Preventivo",                  // Intestazione
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Information);
+
+                preventivoSelezionato = null;
+                evidenziaRigaSelezionata(preventiviFlowLayoutPanel, preventivoSelezionato);
             }
         }
 
@@ -798,6 +849,58 @@ namespace BusinessManager
                     dragAndDropLogoLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
                 else if (creaClientePanel.Visible)
                     dragAndDropFirmaLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
+            }
+        }
+
+        private void editAziendaButton_Click(object sender, EventArgs e)
+        {
+            editAziendaButton.Enabled = false;
+            deleteAziendaButton.Enabled = false;
+            aziendeFlowLayoutPanel.Enabled = false;
+
+            dettaglioAziendaTextBox.ReadOnly = false;
+            dettaglioNDirettoreTextBox.ReadOnly = false;
+            dettaglioCDirettoreTextBox.ReadOnly = false;
+            dettaglioViaTextBox.ReadOnly = false;
+            dettaglioCivicoTextBox.ReadOnly = false;
+            dettaglioPaeseTextBox.ReadOnly = false;
+            dettaglioCapTextBox.ReadOnly = false;
+
+            salvaModificheAziendaButton.Visible = true;
+            annullaModificheAziendaButton.Visible = true;
+        }
+
+        private void annullaModificheAziendaButton_Click(object sender, EventArgs e)
+        {
+            salvaModificheAziendaButton.Visible = false;
+            annullaModificheAziendaButton.Visible = false;
+
+            dettaglioAziendaTextBox.ReadOnly = true;
+            dettaglioNDirettoreTextBox.ReadOnly = true;
+            dettaglioCDirettoreTextBox.ReadOnly = true;
+            dettaglioViaTextBox.ReadOnly = true;
+            dettaglioCivicoTextBox.ReadOnly = true;
+            dettaglioPaeseTextBox.ReadOnly = true;
+            dettaglioCapTextBox.ReadOnly = true;
+
+            editAziendaButton.Enabled = true;
+            deleteAziendaButton.Enabled = true;
+            aziendeFlowLayoutPanel.Enabled = true;
+
+            mostraDettagliAzienda(aziendaSelezionata);
+        }
+
+        private void salvaModificheAziendaButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                modificaAzienda(aziendaSelezionata);
+                annullaModificheAziendaButton_Click(sender, e);
+                evidenziaRigaSelezionata(aziendeFlowLayoutPanel, aziendaSelezionata);
+            } catch (Exception ex)
+            {
+                MessageBox.Show("ERRORE: " + ex.Message, "Errore di modifica", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
     }
