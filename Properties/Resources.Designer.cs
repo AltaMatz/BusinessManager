@@ -83,6 +83,26 @@ namespace BusinessManager.Properties {
         /// <summary>
         ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap dragAndDropLogo {
+            get {
+                object obj = ResourceManager.GetObject("dragAndDropLogo", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap dragAndDropLogoCaricato {
+            get {
+                object obj = ResourceManager.GetObject("dragAndDropLogoCaricato", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Cerca una risorsa localizzata di tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap error_image {
             get {
                 object obj = ResourceManager.GetObject("error_image", resourceCulture);

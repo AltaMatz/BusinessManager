@@ -27,8 +27,6 @@ namespace BusinessManager
                 throw new Exception("Campo 'NOME AZIENDA' incompleto");
             else
                 this.nomeAzienda = nomeAzienda;
-
-            this.percorsoLogo = percorsoLogo;
             // ----------------------------------------------------------------------
             // NOME DIRETTORE
             if (nomeDirettore == null || nomeDirettore.Length < 1)
@@ -81,6 +79,7 @@ namespace BusinessManager
                 throw new Exception("Campo 'CAP' incompleto");
             // ----------------------------------------------------------------------
 
+            this.percorsoLogo = percorsoLogo;
             this.id = nextId;
             nextId++;
         }
@@ -158,6 +157,10 @@ namespace BusinessManager
                 this.sedeCAP = nuovaSedeCAP;
             else
                 throw new Exception("Il CAP della sede deve essere composto da 5 cifre");
+        }
+        public void setPercorsoLogo(string nuovoPercorsoLogo)
+        {
+            this.percorsoLogo = nuovoPercorsoLogo;
         }
 
         // FUNZIONI GET

@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(BusinessManager));
             titleLabel = new Label();
             creaAziendaLabel = new Label();
             nomeAziendaTextBox = new TextBox();
@@ -912,7 +911,7 @@
             // 
             // dettaglioLogoPictureBox
             // 
-            dettaglioLogoPictureBox.InitialImage = (Image)resources.GetObject("dettaglioLogoPictureBox.InitialImage");
+            dettaglioLogoPictureBox.InitialImage = null;
             dettaglioLogoPictureBox.Location = new Point(13, 13);
             dettaglioLogoPictureBox.Name = "dettaglioLogoPictureBox";
             dettaglioLogoPictureBox.Size = new Size(150, 150);

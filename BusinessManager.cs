@@ -1,5 +1,6 @@
 using System.Reflection.Emit;
 using System.Text.Json;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace BusinessManager
 {
@@ -263,6 +264,19 @@ namespace BusinessManager
             string civico = dettaglioCivicoTextBox.Text;
             string paese = dettaglioPaeseTextBox.Text;
             string cap = dettaglioCapTextBox.Text;
+            if (percorsoImmagineSelezionata != string.Empty && File.Exists(percorsoImmagineSelezionata))
+            {
+                string nomeLogo = "logo" + azienda.getId() + Path.GetExtension(percorsoImmagineSelezionata);
+                string destinazioneLogo = Path.Combine(percorsoCartellaLogo, nomeLogo);
+
+                if (!Directory.Exists(percorsoCartellaLogo))
+                {
+                    Directory.CreateDirectory(percorsoCartellaLogo);
+                }
+                File.Copy(percorsoImmagineSelezionata, destinazioneLogo, true);
+                azienda.setPercorsoLogo(destinazioneLogo);
+            }
+
             azienda.setNomeAzienda(nomeAzienda);
             azienda.setNomeDirettore(nomeDirettore);
             azienda.setCognomeDirettore(cognomeDirettore);
@@ -929,6 +943,11 @@ namespace BusinessManager
             deleteAziendaButton.Enabled = false;
             aziendeFlowLayoutPanel.Enabled = false;
 
+            dettaglioLogoPictureBox.BorderStyle = BorderStyle.FixedSingle;
+            dettaglioLogoPictureBox.Image = Properties.Resources.dragAndDropLogo;
+            dettaglioLogoPictureBox.AllowDrop = true;
+            dettaglioLogoPictureBox.DragEnter += dragAndDropLogoLabel_DragEnter;
+            dettaglioLogoPictureBox.DragDrop += dragAndDropLogoLabel_DragDrop;
             dettaglioAziendaTextBox.ReadOnly = false;
             dettaglioNDirettoreTextBox.ReadOnly = false;
             dettaglioCDirettoreTextBox.ReadOnly = false;
@@ -1009,6 +1028,10 @@ namespace BusinessManager
             salvaModificheAziendaButton.Visible = false;
             annullaModificheAziendaButton.Visible = false;
 
+            dettaglioLogoPictureBox.BorderStyle = BorderStyle.None;
+            dettaglioLogoPictureBox.AllowDrop = false;
+            dettaglioLogoPictureBox.DragEnter -= dragAndDropLogoLabel_DragEnter;
+            dettaglioLogoPictureBox.DragDrop -= dragAndDropLogoLabel_DragDrop;
             dettaglioAziendaTextBox.ReadOnly = true;
             dettaglioNDirettoreTextBox.ReadOnly = true;
             dettaglioCDirettoreTextBox.ReadOnly = true;
@@ -1035,7 +1058,6 @@ namespace BusinessManager
             catch (Exception ex)
             {
                 MessageBox.Show("ERRORE: " + ex.Message, "Errore di modifica", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
             }
         }
 
@@ -1073,7 +1095,9 @@ namespace BusinessManager
                 percorsoImmagineSelezionata = files[0];
 
                 // Aggiorna la Label con il nome del file e abilita il pulsante di salvataggio
-                if (creaAziendaPanel.Visible)
+                if (aziendeFlowLayoutPanel.Enabled == false)
+                    dettaglioLogoPictureBox.Image = Properties.Resources.dragAndDropLogoCaricato;
+                else if (creaAziendaPanel.Visible)
                     dragAndDropLogoLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
                 else if (creaClientePanel.Visible)
                     dragAndDropFirmaLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
