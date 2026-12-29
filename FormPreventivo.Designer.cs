@@ -252,9 +252,11 @@
             // 
             // FormPreventivo
             // 
+            AcceptButton = saveButton;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
+            CancelButton = cancelButton;
             ClientSize = new Size(800, 450);
             Controls.Add(cancelButton);
             Controls.Add(deleteButton);

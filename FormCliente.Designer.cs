@@ -208,9 +208,11 @@
             // 
             // FormCliente
             // 
+            AcceptButton = saveButton;
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.Black;
+            CancelButton = cancelButton;
             ClientSize = new Size(800, 450);
             Controls.Add(dragAndDropFirmaLabel);
             Controls.Add(cognomeTextBox);
@@ -221,6 +223,8 @@
             Controls.Add(nomeLabel);
             Controls.Add(aziendaLabel);
             Controls.Add(titleLabel);
+            MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FormCliente";
             StartPosition = FormStartPosition.CenterParent;
             Text = "FormCliente";
