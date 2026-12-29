@@ -55,7 +55,7 @@ namespace BusinessManager
                 {
                     if (i == 0 && sedeCivico[i] == '0')
                         throw new Exception("Il campo 'CIVICO SEDE' non può iniziare con 0");
-                    if (sedeCivico[i] < '1' || sedeCivico[i] > '9')
+                    if (sedeCivico[i] < '0' || sedeCivico[i] > '9')
                         throw new Exception("Il campo 'CIVICO SEDE' può contenere solo cifre");
                     else
                         this.sedeCivico = sedeCivico;

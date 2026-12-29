@@ -13,7 +13,7 @@ namespace BusinessManager
         private List<Cliente> listaClienti = new List<Cliente>();
         private List<Preventivo> listaPreventivi = new List<Preventivo>();
         private string[] estensioniValide = new string[0];
-        private string percorsoCartellaFirma = Path.Combine(AppContext.BaseDirectory, "database", "firma");    // PERCORSO CARTELLA FIRMA (percorso di base + "firma")
+        private string percorsoCartellaFirma = Path.Combine("database", "firma");    // PERCORSO CARTELLA FIRMA (percorso di base + "firma")
         private string percorsoImmagineSelezionata = string.Empty;
         private string percorsoImmagineSalvata = string.Empty;
 

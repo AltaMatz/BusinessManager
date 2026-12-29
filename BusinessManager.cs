@@ -89,7 +89,7 @@ namespace BusinessManager
 
                 aggiornaListaAziende();
                 aggiornaComboBoxAziende(nuovo.getId(), nomeAzienda);
-                aggiungiFLPAzienda(nuovo.getId() - 1);
+                aggiungiFLPAzienda(aziende.Count - 1);
                 MessageBox.Show("Azienda creata con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
@@ -274,12 +274,41 @@ namespace BusinessManager
             aggiornaListaAziende();
             aggiornaFLPAziende();
             aziendaAssociataClienteComboBox.Items.Clear();
-            for (int i=0; i < aziende.Count; i++)
+            for (int i = 0; i < aziende.Count; i++)
             {
                 aggiornaComboBoxAziende(aziende[i].getId(), aziende[i].getNomeAzienda());
             }
 
             MessageBox.Show("Azienda modificata con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private string eliminaAzienda(Azienda azienda)
+        {
+            int idAzienda = azienda.getId();
+            string nomeAzienda = azienda.getNomeAzienda();
+
+            for (int i=0; i < clienti.Count; i++)
+            {
+                if (clienti[i].getIdAzienda() == idAzienda)
+                {
+                    int idCliente = clienti[i].getId();
+
+                    for (int j = 0; j < preventivi.Count; j++)
+                    {
+                        if (preventivi[j].getIdCliente() == idCliente)
+                        {
+                            preventivi.Remove(preventivi[j]);
+                            j--;
+                        }
+                    }
+
+                    clienti.Remove(clienti[i]);
+                    i--;
+                }
+            }
+
+            aziende.Remove(azienda);
+            return nomeAzienda;
         }
 
 
@@ -525,7 +554,7 @@ namespace BusinessManager
                 aggiornaFLPClienti(cliente.getIdAzienda());
 
                 clienteAssociatoPreventivoComboBox.Items.Clear();
-                for (int i=0; i < clienti.Count(); i++)
+                for (int i = 0; i < clienti.Count(); i++)
                 {
                     int idAzienda = clienti[i].getIdAzienda();
                     string nomeAzienda = "";
@@ -894,6 +923,124 @@ namespace BusinessManager
             }
         }
 
+        private void editAziendaButton_Click(object sender, EventArgs e)
+        {
+            editAziendaButton.Enabled = false;
+            deleteAziendaButton.Enabled = false;
+            aziendeFlowLayoutPanel.Enabled = false;
+
+            dettaglioAziendaTextBox.ReadOnly = false;
+            dettaglioNDirettoreTextBox.ReadOnly = false;
+            dettaglioCDirettoreTextBox.ReadOnly = false;
+            dettaglioViaTextBox.ReadOnly = false;
+            dettaglioCivicoTextBox.ReadOnly = false;
+            dettaglioPaeseTextBox.ReadOnly = false;
+            dettaglioCapTextBox.ReadOnly = false;
+
+            salvaModificheAziendaButton.Visible = true;
+            salvaModificheAziendaButton.Text = "Conferma";
+            annullaModificheAziendaButton.Visible = true;
+            annullaModificheAziendaButton.Text = "Annulla";
+        }
+
+        private void deleteAziendaButton_Click(object sender, EventArgs e)
+        {
+            string azienda = "";
+
+            DialogResult risposta = MessageBox.Show("ATTENZIONE: Sei sicuro di voler eliminare questa azienda?\nTutti i clienti e i relativi preventivi andranno persi", "Conferma eliminazione", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (risposta == DialogResult.Yes)
+            {
+                azienda = eliminaAzienda(aziendaSelezionata);
+                MessageBox.Show("Azienda '" + azienda + "' eliminata con successo", "Eliminazione completata", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                // AGGIORNAMENTO PREVENTIVI
+                aggiornaListaPreventivi();
+                preventiviFlowLayoutPanel.Controls.Clear();
+
+                // AGGIORNAMENTO CLIENTI
+                aggiornaListaClienti();
+                clienteAssociatoPreventivoComboBox.Items.Clear();
+                for (int i = 0; i < clienti.Count(); i++)
+                {
+                    int idAzienda = clienti[i].getIdAzienda();
+                    string nomeAzienda = "";
+                    for (int j = 0; j < aziende.Count; j++)
+                    {
+                        if (aziende[j].getId() == idAzienda)
+                        {
+                            nomeAzienda = aziende[j].getNomeAzienda();
+                            break;
+                        }
+                    }
+                    aggiornaComboBoxClienti(clienti[i].getId(), clienti[i].getNome(), clienti[i].getCognome(), nomeAzienda);
+                }
+                clientiFlowLayoutPanel.Controls.Clear();
+
+                // AGGIORNAMENTO AZIENDE
+                aggiornaListaAziende();
+                aggiornaFLPAziende();
+                aziendaAssociataClienteComboBox.Items.Clear();
+                for (int i = 0; i < aziende.Count; i++)
+                {
+                    aggiornaComboBoxAziende(aziende[i].getId(), aziende[i].getNomeAzienda());
+                }
+
+                // REIMPOSTAZIONE VALORI
+                aziendaSelezionata = null;
+                clienteSelezionato = null;
+                editAziendaButton.Enabled = false;
+                deleteAziendaButton.Enabled = false;
+                dettaglioAziendaTextBox.Text = string.Empty;
+                dettaglioNDirettoreTextBox.Text = string.Empty;
+                dettaglioCDirettoreTextBox.Text = string.Empty;
+                dettaglioViaTextBox.Text = string.Empty;
+                dettaglioCivicoTextBox.Text = string.Empty;
+                dettaglioPaeseTextBox.Text = string.Empty;
+                dettaglioCapTextBox.Text = string.Empty;
+                dettaglioLogoPictureBox.Image = Properties.Resources.alt_image;
+                firmaPictureBox.Image = null;
+            }
+            else
+                return;
+        }
+
+        private void annullaModificheAziendaButton_Click(object sender, EventArgs e)
+        {
+            salvaModificheAziendaButton.Visible = false;
+            annullaModificheAziendaButton.Visible = false;
+
+            dettaglioAziendaTextBox.ReadOnly = true;
+            dettaglioNDirettoreTextBox.ReadOnly = true;
+            dettaglioCDirettoreTextBox.ReadOnly = true;
+            dettaglioViaTextBox.ReadOnly = true;
+            dettaglioCivicoTextBox.ReadOnly = true;
+            dettaglioPaeseTextBox.ReadOnly = true;
+            dettaglioCapTextBox.ReadOnly = true;
+
+            editAziendaButton.Enabled = true;
+            deleteAziendaButton.Enabled = true;
+            aziendeFlowLayoutPanel.Enabled = true;
+
+            mostraDettagliAzienda(aziendaSelezionata);
+        }
+
+        private void salvaModificheAziendaButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                modificaAzienda(aziendaSelezionata);
+                annullaModificheAziendaButton_Click(sender, e);
+                evidenziaRigaSelezionata(aziendeFlowLayoutPanel, aziendaSelezionata);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("ERRORE: " + ex.Message, "Errore di modifica", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+        }
+
+
+        // DRAG AND DROP
         private void dragAndDropLogoLabel_DragEnter(object sender, DragEventArgs e)
         {
             if (e.Data.GetDataPresent(DataFormats.FileDrop))
@@ -930,58 +1077,6 @@ namespace BusinessManager
                     dragAndDropLogoLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
                 else if (creaClientePanel.Visible)
                     dragAndDropFirmaLabel.Text = "File caricato: " + Path.GetFileName(percorsoImmagineSelezionata);
-            }
-        }
-
-        private void editAziendaButton_Click(object sender, EventArgs e)
-        {
-            editAziendaButton.Enabled = false;
-            deleteAziendaButton.Enabled = false;
-            aziendeFlowLayoutPanel.Enabled = false;
-
-            dettaglioAziendaTextBox.ReadOnly = false;
-            dettaglioNDirettoreTextBox.ReadOnly = false;
-            dettaglioCDirettoreTextBox.ReadOnly = false;
-            dettaglioViaTextBox.ReadOnly = false;
-            dettaglioCivicoTextBox.ReadOnly = false;
-            dettaglioPaeseTextBox.ReadOnly = false;
-            dettaglioCapTextBox.ReadOnly = false;
-
-            salvaModificheAziendaButton.Visible = true;
-            annullaModificheAziendaButton.Visible = true;
-        }
-
-        private void annullaModificheAziendaButton_Click(object sender, EventArgs e)
-        {
-            salvaModificheAziendaButton.Visible = false;
-            annullaModificheAziendaButton.Visible = false;
-
-            dettaglioAziendaTextBox.ReadOnly = true;
-            dettaglioNDirettoreTextBox.ReadOnly = true;
-            dettaglioCDirettoreTextBox.ReadOnly = true;
-            dettaglioViaTextBox.ReadOnly = true;
-            dettaglioCivicoTextBox.ReadOnly = true;
-            dettaglioPaeseTextBox.ReadOnly = true;
-            dettaglioCapTextBox.ReadOnly = true;
-
-            editAziendaButton.Enabled = true;
-            deleteAziendaButton.Enabled = true;
-            aziendeFlowLayoutPanel.Enabled = true;
-
-            mostraDettagliAzienda(aziendaSelezionata);
-        }
-
-        private void salvaModificheAziendaButton_Click(object sender, EventArgs e)
-        {
-            try
-            {
-                modificaAzienda(aziendaSelezionata);
-                annullaModificheAziendaButton_Click(sender, e);
-                evidenziaRigaSelezionata(aziendeFlowLayoutPanel, aziendaSelezionata);
-            } catch (Exception ex)
-            {
-                MessageBox.Show("ERRORE: " + ex.Message, "Errore di modifica", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
             }
         }
     }

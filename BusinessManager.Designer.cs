@@ -763,6 +763,7 @@
             deleteAziendaButton.Size = new Size(35, 35);
             deleteAziendaButton.TabIndex = 49;
             deleteAziendaButton.UseVisualStyleBackColor = false;
+            deleteAziendaButton.Click += deleteAziendaButton_Click;
             // 
             // editAziendaButton
             // 
