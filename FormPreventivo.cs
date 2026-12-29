@@ -20,7 +20,7 @@ namespace BusinessManager
             mostraDettagli(preventivo, clienti, aziende);
         }
 
-        // FUNZIONI DI MODIFICA PREVENTIVO
+        // FUNZIONI DI VISUALIZZAZIONE, MODIFICA ED ELIMINAZIONE PREVENTIVO
         private void mostraDettagli(Preventivo preventivo, List<Cliente> clienti, List<Azienda> aziende)
         {
             int idPreventivo = preventivo.getId();

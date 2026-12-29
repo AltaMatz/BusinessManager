@@ -19,8 +19,8 @@ namespace BusinessManager
             aggiornaFLPAziende();
 
             // SIMBOLI BOTTONI MODIFICA E CANCELLA AZIENDE
-            editAziendaButton.Text = "\u270E"; //Simbolo matitaù
-            deleteAziendaButton.Text = "\u2718"; //Simbolo cestino
+            editAziendaButton.Text = "\u270E"; //Simbolo matita
+            deleteAziendaButton.Text = "\u2718"; //Simbolo X
         }
 
         // LISTE DATI (AZIENDE, CLIENTI, PREVENTIVI)
@@ -44,7 +44,7 @@ namespace BusinessManager
 
 
         // FUNZIONI PER AZIENDE
-        private void creaAzienda()  // VALIDAZIONE DATIA
+        private void creaAzienda()  // VALIDAZIONE DATI
         {
             if (string.IsNullOrWhiteSpace(percorsoImmagineSelezionata) || !File.Exists(percorsoImmagineSelezionata))
             {
@@ -356,7 +356,7 @@ namespace BusinessManager
 
                 if (aziendaSelezionata != null && aziendaSelezionata.getId() == idAziendaAssociata) // AGGIUNGO CLIENTE SOLO SE L'AZIENDA ASSOCIATA AL CLIENTE È QUELLA SELEZIONATA
                 {
-                    aggiungiFLPCliente(nuovo.getId() - 1);
+                    aggiungiFLPCliente(clienti.Count - 1);
                 }
 
                 MessageBox.Show("Cliente creato con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -461,11 +461,23 @@ namespace BusinessManager
                 ForeColor = Color.White
             };
 
-            riga.Click += rigaCliente_Click;
+            riga.MouseDown += rigaCliente_MouseDown;
             clientiFlowLayoutPanel.Controls.Add(riga);
         }
 
-        private void rigaCliente_Click(object? sender, EventArgs e)
+        private void rigaCliente_MouseDown(object? sender, MouseEventArgs e)
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                rigaCliente_LeftClick(sender, e);
+            }
+            else if (e.Button == MouseButtons.Right)
+            {
+                rigaCliente_RightClick(sender, e);
+            }
+        }
+
+        private void rigaCliente_LeftClick(object? sender, EventArgs e)
         {
             if (sender is not Button btn || btn.Tag is not Cliente cliente)
             {
@@ -494,6 +506,47 @@ namespace BusinessManager
             }
 
             evidenziaRigaSelezionata(clientiFlowLayoutPanel, clienteSelezionato);
+        }
+
+        private void rigaCliente_RightClick(object? sender, EventArgs e)
+        {
+            if (sender is not Button btn || btn.Tag is not Cliente cliente)
+            {
+                return;
+            }
+            else
+            {
+                evidenziaRigaSelezionata(clientiFlowLayoutPanel, cliente);
+                FormCliente form = new FormCliente(cliente, clienti, aziende, preventivi, estensioniValide);
+                form.ShowDialog();
+                evidenziaRigaSelezionata(clientiFlowLayoutPanel, null);
+
+                aggiornaListaClienti();
+                aggiornaFLPClienti(cliente.getIdAzienda());
+
+                clienteAssociatoPreventivoComboBox.Items.Clear();
+                for (int i=0; i < clienti.Count(); i++)
+                {
+                    int idAzienda = clienti[i].getIdAzienda();
+                    string nomeAzienda = "";
+
+                    for (int j = 0; j < aziende.Count; j++)
+                    {
+                        if (aziende[j].getId() == idAzienda)
+                        {
+                            nomeAzienda = aziende[j].getNomeAzienda();
+                            break;
+                        }
+                    }
+
+                    aggiornaComboBoxClienti(clienti[i].getId(), clienti[i].getNome(), clienti[i].getCognome(), nomeAzienda);
+                }
+
+                aggiornaListaPreventivi();
+                aggiornaFLPPreventivi(cliente.getIdAzienda());
+
+                firmaPictureBox.Image = null;
+            }
         }
 
 
@@ -566,7 +619,7 @@ namespace BusinessManager
 
                 if (aziendaSelezionata != null && aziendaSelezionata.getId() == idAziendaAssociata && (clienteSelezionato == null || clienteSelezionato.getId() == idClienteAssociato)) // AGGIUNGO PREVENTIVO SOLO SE L'AZIENDA E IL CLIENTE ASSOCIATI AL PREVENTIVO SONO QUELLI SELEZIONATI
                 {
-                    aggiungiFLPPreventivo(nuovo.getId() - 1);
+                    aggiungiFLPPreventivo(preventivi.Count - 1);
                 }
 
                 MessageBox.Show("Preventivo creato con successo", "Messaggio di conferma", MessageBoxButtons.OK, MessageBoxIcon.Information);
